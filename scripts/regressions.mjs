@@ -116,3 +116,5 @@ test('visit requests retain their subject in the administrator message', async (
  assert.equal(response.status, 200);
  assert.equal(saved.message, 'Demande de visite\n\nJe souhaite avoir des renseignements.');
 });
+
+test('all 16 parcels have measured indicative envelopes and environmental caveats',async()=>{const d={window:{}};vm.runInNewContext(read('assets/data.js'),d);for(const l of d.window.DOMAIN_DATA.lots){assert.ok(l.envelopeWidthM>0&&l.envelopeLengthM>=l.envelopeWidthM);assert.ok(l.environmentCheck);assert.match(read('assets/lot-views/'+l.id+'.svg'),/ENVELOPPE APPROX/)}const {element}=await site('lot');const h=element('main').innerHTML;assert.match(h,/Superficie en acres/);assert.match(h,/Superficie aménageable nette/);assert.match(h,/non une façade réglementaire/);assert.match(h,/Vigilance documentaire préliminaire/);});

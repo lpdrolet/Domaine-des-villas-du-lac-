@@ -54,7 +54,10 @@ window.DOMAIN_DATA = {
       "perimeter": 426.5,
       "roadContact": 41.7,
       "group": "lp",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 107.5,
+      "envelopeLengthM": 153.4,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800348",
@@ -63,7 +66,10 @@ window.DOMAIN_DATA = {
       "perimeter": 173.1,
       "roadContact": 20.6,
       "group": "lp",
-      "note": "Lot de faible superficie; fusion, échange ou cession à étudier."
+      "note": "Lot de faible superficie; fusion, échange ou cession à étudier.",
+      "envelopeWidthM": 42.7,
+      "envelopeLengthM": 59.6,
+      "environmentCheck": "Vérification ciblée d’un milieu humide potentiel et de la faisabilité d’implantation."
     },
     {
       "id": "1800385",
@@ -72,7 +78,10 @@ window.DOMAIN_DATA = {
       "perimeter": 269.9,
       "roadContact": 47,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 67.7,
+      "envelopeLengthM": 76.1,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800387",
@@ -81,7 +90,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.8,
+      "envelopeLengthM": 76.1,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800388",
@@ -90,7 +102,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "personal",
-      "note": "Détention personnelle déclarée par le porteur; aucune acquisition nouvelle réalisée. Titulaire inscrit et acte à vérifier."
+      "note": "Détention personnelle déclarée par le porteur; aucune acquisition nouvelle réalisée. Titulaire inscrit et acte à vérifier.",
+      "envelopeWidthM": 45.8,
+      "envelopeLengthM": 76.1,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800389",
@@ -99,7 +114,10 @@ window.DOMAIN_DATA = {
       "perimeter": 237.6,
       "roadContact": 76.1,
       "group": "lp",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 52.5,
+      "envelopeLengthM": 76.1,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800390",
@@ -108,7 +126,10 @@ window.DOMAIN_DATA = {
       "perimeter": 310.1,
       "roadContact": 47.2,
       "group": "lp",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 65.8,
+      "envelopeLengthM": 116,
+      "environmentCheck": "Vérification ciblée des milieux naturels et du drainage."
     },
     {
       "id": "1800391",
@@ -117,7 +138,10 @@ window.DOMAIN_DATA = {
       "perimeter": 238.3,
       "roadContact": 93.6,
       "group": "blue",
-      "note": "Bordure SIG composite sur deux emprises, non assimilable à une façade réglementaire."
+      "note": "Bordure SIG composite sur deux emprises, non assimilable à une façade réglementaire.",
+      "envelopeWidthM": 63.9,
+      "envelopeLengthM": 76.2,
+      "environmentCheck": "Vérification ciblée des milieux naturels et du drainage."
     },
     {
       "id": "1800392",
@@ -126,7 +150,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "blue",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.7,
+      "envelopeLengthM": 76.2,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800393",
@@ -135,7 +162,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "blue",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.6,
+      "envelopeLengthM": 76.1,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800394",
@@ -144,7 +174,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "lp",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.7,
+      "envelopeLengthM": 76.2,
+      "environmentCheck": "Vérification ciblée des milieux naturels et de leurs limites."
     },
     {
       "id": "1800395",
@@ -153,7 +186,10 @@ window.DOMAIN_DATA = {
       "perimeter": 243.9,
       "roadContact": 45.7,
       "group": "lp",
-      "note": "Titulaire du titre actuel à valider."
+      "note": "Titulaire du titre actuel à valider.",
+      "envelopeWidthM": 45.7,
+      "envelopeLengthM": 76.2,
+      "environmentCheck": "Vérification ciblée des milieux naturels et de leurs limites."
     },
     {
       "id": "1800411",
@@ -162,7 +198,10 @@ window.DOMAIN_DATA = {
       "perimeter": 225.6,
       "roadContact": 45.7,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.7,
+      "envelopeLengthM": 67,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800412",
@@ -171,7 +210,10 @@ window.DOMAIN_DATA = {
       "perimeter": 225.6,
       "roadContact": 45.7,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 45.7,
+      "envelopeLengthM": 67,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800413",
@@ -180,7 +222,10 @@ window.DOMAIN_DATA = {
       "perimeter": 232.3,
       "roadContact": 136.1,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 53.8,
+      "envelopeLengthM": 80.4,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     },
     {
       "id": "1800414",
@@ -189,7 +234,10 @@ window.DOMAIN_DATA = {
       "perimeter": 318.2,
       "roadContact": 118.1,
       "group": "viviane",
-      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes."
+      "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
+      "envelopeWidthM": 65,
+      "envelopeLengthM": 121.2,
+      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
     }
   ],
   "roads": [

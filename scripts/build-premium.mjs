@@ -6,12 +6,12 @@ import {build} from "esbuild";
 import {publicRoutes, renderPublicHtml} from "./public-html.mjs";
 const root=process.cwd(),dist=path.join(root,"dist");
 fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
-const estateVersions = Object.fromEntries(["estate.js", "estate.css"].map(name => [
+const estateVersions = Object.fromEntries(["estate.js", "estate.css", "data.js"].map(name => [
  name, createHash("sha256").update(fs.readFileSync(path.join(root, "assets", name))).digest("hex").slice(0, 12),
 ]));
 const leafletCdn = "https://unpkg.com/leaflet@1.9.4/dist/";
 const leafletPath = "/assets/leaflet-1.9.4/";
-const versionAssets = html => html.replaceAll(leafletCdn, leafletPath).replace(/(\b(?:src|href)="\/assets\/(estate\.(?:js|css)))(?:\?[^"]*)?"/g,
+const versionAssets = html => html.replaceAll(leafletCdn, leafletPath).replace(/(\b(?:src|href)="\/assets\/((?:estate\.(?:js|css)|data\.js)))(?:\?[^"]*)?"/g,
  (_, url, name) => url + "?v=" + estateVersions[name] + '"');
 
 for (const name of fs.readdirSync(root).filter(s => s.endsWith(".html") || s === "_redirects" || s === "robots.txt")) {
