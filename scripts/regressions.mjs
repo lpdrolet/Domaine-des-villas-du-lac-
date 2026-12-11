@@ -43,3 +43,17 @@ test('legacy mutation APIs enforce the same email allowlist and same-origin cont
   const code=read(file);assert.match(code,/isAllowedAdmin/);assert.match(code,/ADMIN_ALLOWED_EMAILS/);assert.match(code,/req.headers.get\("origin"\)/);
  }
 });
+
+test('quote page preserves static form and navigation',async()=>{
+ const html=read('soumissions.html');
+ assert.match(html,/data-page="quotes"/);
+ assert.match(html,/name="soumissions-voirie"/);
+ assert.match(html,/data-netlify="true"/);
+ assert.match(html,/netlify-honeypot="bot-field"/);
+ assert.match(html,/name="total_ht"[^>]*|name="total_ht"/);
+ assert.match(html,/action="\/soumission-recue"/);
+ assert.ok(fs.existsSync('soumission-recue.html'));
+ const {element}=await site('quotes');
+ assert.match(element('site-header').innerHTML,/soumissions\.html/);
+ assert.equal(element('main').innerHTML,'');
+});
