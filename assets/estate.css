@@ -153,3 +153,5 @@ body.night .dream-hero .dream-hero-copy :is(h1,p),body.night .dream-hero .dream-
   .header .menu-toggle{flex:none}
   .dream-hero .button-bar .btn{width:100%}
 }
+
+.lot-unavailable .lot-visual,.lot-unavailable .lot-featured-image{filter:grayscale(1)}.lot-card.lot-unavailable{background:#f2f3f3;border-color:#adb3b5}.lot-unavailable .pill{background:#e2e5e6;color:#333d42}

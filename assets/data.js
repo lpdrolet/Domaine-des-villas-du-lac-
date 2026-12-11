@@ -49,6 +49,8 @@ window.DOMAIN_DATA = {
   "lots": [
     {
       "id": "1800347",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
       "saleCategory": "Vue sur le lac",
       "label": "1 800 347",
@@ -63,6 +65,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800348",
+      "commercializationAllowed": false,
+      "commercializationStatus": "À l’étude – pas à vendre",
       "saleRate": 4.75,
       "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 348",
@@ -77,6 +81,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800385",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.75,
       "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 385",
@@ -91,6 +97,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800387",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.75,
       "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 387",
@@ -105,6 +113,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800388",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
       "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 388",
@@ -119,6 +129,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800389",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
       "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 389",
@@ -133,6 +145,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800390",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 390",
@@ -147,6 +161,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800391",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 391",
@@ -161,6 +177,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800392",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 392",
@@ -175,6 +193,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800393",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 393",
@@ -189,6 +209,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800394",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 394",
@@ -203,6 +225,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800395",
+      "commercializationAllowed": true,
+      "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 395",
@@ -217,6 +241,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800411",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 411",
@@ -231,6 +257,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800412",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 412",
@@ -245,6 +273,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800413",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 413",
@@ -259,6 +289,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800414",
+      "commercializationAllowed": false,
+      "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
       "saleCategory": "Sans vue sur le lac",
       "label": "1 800 414",

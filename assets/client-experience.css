@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){.client-experience *{scroll-behavior:auto!important;transition:none!important}}
 
 .ce-visual{height:auto;aspect-ratio:720/440}.ce-visual img{display:block;object-fit:cover}.ce-visual:before{display:none}.ce-satellite{display:block;text-align:center;font-size:.78rem;font-weight:700;color:#28553e;text-decoration:underline;text-underline-offset:3px;margin-top:10px}.ce-lot{box-shadow:0 9px 25px #183b320a}.ce-visual-label{left:auto;right:9px;bottom:9px;background:#fffdf4f2;color:#244c39;font-size:.61rem}.ce-card-actions{border-top:1px solid #e1e7df;padding-top:5px}.ce-hero-art{background:#214b3c}
+
+.ce-lot.ce-unavailable{background:#f2f3f3;border-color:#adb3b5}.ce-unavailable .ce-visual{filter:grayscale(1)}.ce-unavailable .ce-state{background:#e2e5e6;color:#333d42}.ce-unavailable .ce-price{color:#465159;font-size:1rem}
