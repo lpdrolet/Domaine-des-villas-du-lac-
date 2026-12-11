@@ -24,8 +24,8 @@ const centerFor = feature=>{
  return [pts.reduce((s,v)=>s+v[1],0)/pts.length,pts.reduce((s,v)=>s+v[0],0)/pts.length];
 };
 function shell(){
- const nav=[["/index.html","Accueil","home"],["/terrains.html","Les terrains","collection"],["/carte.html","Carte interactive","map"],["/voirie.html","La rue","road"],["/soumissions.html","Soumissions","quotes"],["/recapitulatif.html","Récapitulatif","recap"],["/projet.html","Le projet","project"],["/client.html","Espace client","client"],["/admin.html","Administration","admin"]];
- $("site-header").innerHTML = '<a class="skip" href="#main">Passer au contenu</a><div class="sitebar">Société des Villas <b>·</b> DEAUVILLE, SHERBROOKE <b>·</b> PRÉSENTATION IMMOBILIÈRE</div><header class="header"><div class="wrap header-inner"><a href="/index.html" class="logo"><img src="/assets/domaine-logo.webp" alt="Société des Villas"><div class="brand">Société des Villas<span>EAU · NATURE · EXCLUSIVITÉ</span></div></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button><nav class="navlinks" id="navigation" aria-label="Navigation principale">'+nav.map(([url,text,key])=>'<a href="'+url+'" '+(PAGE===key?'aria-current="page"':'')+'>'+text+'</a>').join("")+'<a href="/contact.html" class="nav-invite">Demander de l’info →</a></nav></div></header>';
+ const nav=[["/","Accueil","home"],["/terrains.html","Les terrains","collection"],["/carte.html","Carte interactive","map"],["/voirie.html","La rue","road"],["/soumissions.html","Soumissions","quotes"],["/recapitulatif.html","Récapitulatif","recap"],["/projet.html","Le projet","project"],["/client.html","Espace client","client"],["/admin.html","Administration","admin"]];
+ $("site-header").innerHTML = '<a class="skip" href="#main">Passer au contenu</a><div class="sitebar">Société des Villas <b>·</b> DEAUVILLE, SHERBROOKE <b>·</b> PRÉSENTATION IMMOBILIÈRE</div><header class="header"><div class="wrap header-inner"><a href="/" class="logo"><img src="/assets/domaine-logo.webp" alt="Société des Villas"><div class="brand">Société des Villas<span>EAU · NATURE · EXCLUSIVITÉ</span></div></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button><nav class="navlinks" id="navigation" aria-label="Navigation principale">'+nav.map(([url,text,key])=>'<a href="'+url+'" '+(PAGE===key?'aria-current="page"':'')+'>'+text+'</a>').join("")+'<a href="/contact.html" class="nav-invite">Demander de l’info →</a></nav></div></header>';
  $("site-footer").innerHTML = '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><strong>Société des Villas</strong><p>Projet de développement foncier à Deauville, Sherbrooke. Documentation préliminaire, destinée à informer les acquéreurs et partenaires financiers.</p><p class="tiny">Ni acte de bornage ni garantie de constructibilité. Les ventes projetées dépendent des titres, accès, permis et autorisations.</p></div><div><strong>Explorer</strong><a href="/terrains.html">Tous les terrains</a><a href="/carte.html">Carte cadastrale</a><a href="/projet.html">Le développement</a><a href="/voirie.html">La voirie</a><a href="/soumissions.html">Soumissions entrepreneurs</a></div><div><strong>Contact & accès</strong><a href="/contact.html">Demander une présentation</a><a href="/admin.html">Espace administrateur</a><a href="https://www.registrefoncier.gouv.qc.ca/" target="_blank" rel="noopener">Registre foncier officiel ↗</a><p class="tiny">© 2026 Société des Villas — surfaces SIG indicatives</p></div></div><div class="footer-bottom">Aucune garantie de prix, de droit d’accès, de permis ou de capacité de construire. Toutes les surfaces proviennent de données cartographiques publiques et sont à vérifier par des professionnels.</div></div></footer>';
  $("menu-toggle")?.addEventListener("click",e=>{const nav=$("navigation");const v=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(v));});
  const themeButton=document.createElement("button");themeButton.id="theme-toggle";themeButton.className="theme-toggle";themeButton.type="button";themeButton.textContent="◐";themeButton.setAttribute("aria-label","Basculer le mode clair ou sombre");document.body.appendChild(themeButton);
@@ -33,7 +33,7 @@ function shell(){
  themeButton.onclick=()=>{document.body.classList.toggle("night");try{localStorage.setItem("domaine.theme",document.body.classList.contains("night")?"dark":"light")}catch(e){}};
 }
 const btn=(t,h,cl="btn-primary")=>'<a class="btn '+cl+'" href="'+h+'">'+t+' <span class="arrow">↗</span></a>';
-const headline=(eyebrow,title,lead)=>'<section class="headline"><div class="wrap"><div class="breadcrumbs"><a href="/index.html">Accueil</a> / '+esc(titles[PAGE]||"Terrains")+'</div><span class="eyebrow">'+eyebrow+'</span><h1>'+title+'</h1><p>'+lead+'</p></div></section>';
+const headline=(eyebrow,title,lead)=>'<section class="headline"><div class="wrap"><div class="breadcrumbs"><a href="/">Accueil</a> / '+esc(titles[PAGE]||"Terrains")+'</div><span class="eyebrow">'+eyebrow+'</span><h1>'+title+'</h1><p>'+lead+'</p></div></section>';
 const badge=x=>'<span class="pill '+(x==="Réservé"||x==="Vendu"?"pill-amber":"")+'">'+esc(x)+'</span>';
 function lotCard(l){
  const x=editorial(l),status=cleanStatus(x.status),photo=x.photoUrl||"";
@@ -51,7 +51,7 @@ function renderHome(){
  +'<section class="section section-deep"><div class="wrap">'+sectionHead("UN DÉVELOPPEMENT PROGRESSIF","De la vision à la réalisation.","Les étapes foncières, environnementales et municipales conditionnent les travaux et la commercialisation.")+'<div class="cols-3">'+[["01","Maîtrise foncière","Validation des titres, accès et droits."],["02","Voirie et environnement","Études, drainage, soumissions et autorisations."],["03","Commercialisation","Validation de la constructibilité et information aux acheteurs."]].map(([i,t,d])=>'<div class="panel panel-dark"><div class="stage">'+i+'</div><h3>'+t+'</h3><p>'+d+'</p></div>').join("")+'</div></div></section>'
  +'<section class="cta-band"><div class="wrap"><span class="eyebrow light-eyebrow">RESTONS EN CONTACT</span><h2>Un lieu à découvrir. Un projet à imaginer.</h2><p>Recevez les renseignements disponibles sur les terrains ou proposez vos services pour le développement du domaine.</p><div class="button-bar">'+btn("Manifester mon intérêt","/contact.html","btn-gold")+btn("Espace entrepreneurs","/soumissions.html","btn-glass")+'</div></div></section>';
  fallbackSVG($("hero-map"),null);
- mountMap("map-main",null,false);
+ scheduleHomeMap();
 }
 function renderCollection(){
  $("main").innerHTML=headline("INVENTAIRE FONCIER","Les terrains du domaine","16 parcelles référencées. Filtrez les surfaces, explorez la carte et consultez la fiche de chaque lot.")
@@ -166,15 +166,85 @@ function renderContact(){
  finally{button.disabled=false;}
  });
 }
-async function init(){
- if(PAGE==='home' && typeof location.hash==='string' && /(?:^#|[&])(?:access_token|confirmation_token|invite_token|recovery_token|email_change_token)=/.test(location.hash)){location.replace('/client.html'+location.hash);return;}
- shell();try{
-  const [geoR,pubR]=await Promise.all([fetch("/assets/lots-geo.json"),fetch("/.netlify/functions/public-content").catch(()=>null)]);
-  if(geoR.ok){const geo=await geoR.json();for(const f of geo.features||[])geomByLot.set(f.properties.lot,f)}
-  if(pubR?.ok){const json=await pubR.json();if(json&&typeof json.lots==="object"&&!Array.isArray(json.lots))overlays=json.lots;}
- }catch(err){console.warn("La géométrie ou le contenu distant est momentanément indisponible.",err)}
- const render={home:renderHome,collection:renderCollection,map:renderMap,lot:renderLot,project:renderProject,road:renderRoad,contact:renderContact,recap:renderRecap,quotes:()=>{}};
- (render[PAGE]||renderHome)();
+function scheduleHomeMap() {
+ const target = $("map-main");
+ if (!target) return;
+ fallbackSVG(target, null);
+ if (!geomByLot.size) return;
+
+ async function loadMap() {
+  if (!window.L) {
+   const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet";
+   const css = document.createElement("link");
+   css.rel = "stylesheet";
+   css.href = base + ".css";
+   css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+   css.crossOrigin = "anonymous";
+
+   const script = document.createElement("script");
+   script.src = base + ".js";
+   script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+   script.crossOrigin = "anonymous";
+
+   try {
+    await Promise.all([css, script].map(resource => new Promise((resolve, reject) => {
+     resource.addEventListener("load", resolve, {once: true});
+     resource.addEventListener("error", reject, {once: true});
+     document.head.appendChild(resource);
+    })));
+   } catch {
+    return; // The local cadastral plan remains usable when Leaflet is unavailable.
+   }
+  }
+  target.replaceChildren();
+  mountMap("map-main", null, false);
+ }
+
+ if (!("IntersectionObserver" in window)) {
+  void loadMap();
+  return;
+ }
+ const observer = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  observer.disconnect();
+  void loadMap();
+ }, {rootMargin: "200px"});
+ observer.observe(target);
 }
+
+async function loadGeometry() {
+ const response = await fetch("/assets/lots-geo.json");
+ if (!response.ok) return;
+ const geometry = await response.json();
+ for (const feature of geometry.features || []) geomByLot.set(feature.properties.lot, feature);
+}
+
+async function loadPublicContent() {
+ const response = await fetch("/.netlify/functions/public-content");
+ if (!response.ok) return;
+ const content = await response.json();
+ if (content?.lots && typeof content.lots === "object" && !Array.isArray(content.lots)) overlays = content.lots;
+}
+
+async function init() {
+ if (PAGE === "home" && typeof location.hash === "string" && /(?:^#|[&])(?:access_token|confirmation_token|invite_token|recovery_token|email_change_token)=/.test(location.hash)) {
+  location.replace("/client.html" + location.hash);
+  return;
+ }
+ shell();
+ const renderers = {home:renderHome, collection:renderCollection, map:renderMap, lot:renderLot,
+  project:renderProject, road:renderRoad, contact:renderContact, recap:renderRecap, quotes:()=>{}};
+ const page = Object.hasOwn(renderers, PAGE) ? PAGE : "home";
+ const requests = [];
+ if (["home", "map", "lot"].includes(page)) requests.push(loadGeometry());
+ if (["home", "collection", "map", "lot", "recap"].includes(page)) requests.push(loadPublicContent());
+ if (requests.length) {
+  for (const result of await Promise.allSettled(requests)) {
+   if (result.status === "rejected") console.warn("Une ressource du domaine est momentanément indisponible.", result.reason);
+  }
+ }
+ renderers[page]();
+}
+
 document.addEventListener("DOMContentLoaded",init);
 })();
