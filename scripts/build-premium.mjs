@@ -9,7 +9,9 @@ fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
 const estateVersions = Object.fromEntries(["estate.js", "estate.css"].map(name => [
  name, createHash("sha256").update(fs.readFileSync(path.join(root, "assets", name))).digest("hex").slice(0, 12),
 ]));
-const versionAssets = html => html.replace(/(\b(?:src|href)="\/assets\/(estate\.(?:js|css)))(?:\?[^"]*)?"/g,
+const leafletCdn = "https://unpkg.com/leaflet@1.9.4/dist/";
+const leafletPath = "/assets/leaflet-1.9.4/";
+const versionAssets = html => html.replaceAll(leafletCdn, leafletPath).replace(/(\b(?:src|href)="\/assets\/(estate\.(?:js|css)))(?:\?[^"]*)?"/g,
  (_, url, name) => url + "?v=" + estateVersions[name] + '"');
 
 for (const name of fs.readdirSync(root).filter(s => s.endsWith(".html") || s === "_redirects" || s === "robots.txt")) {
@@ -19,6 +21,13 @@ for (const name of fs.readdirSync(root).filter(s => s.endsWith(".html") || s ===
  else fs.copyFileSync(source, destination);
 }
 fs.cpSync(path.join(root,"assets"),path.join(dist,"assets"),{recursive:true});
+const leafletSource = path.join(root, "node_modules/leaflet");
+const leafletDestination = path.join(dist, leafletPath);
+fs.mkdirSync(leafletDestination, {recursive: true});
+for (const file of ["leaflet.css", "leaflet.js", "leaflet.js.map", "images"]) {
+ fs.cpSync(path.join(leafletSource, "dist", file), path.join(leafletDestination, file), {recursive: true});
+}
+fs.copyFileSync(path.join(leafletSource, "LICENSE"), path.join(leafletDestination, "LICENSE"));
 for(const legacy of ["portal.js","estate-app.js","app.js"]){fs.rmSync(path.join(dist,"assets",legacy),{force:true});}
 fs.mkdirSync(path.join(dist,"terrains"),{recursive:true});
 const data={window:{}};

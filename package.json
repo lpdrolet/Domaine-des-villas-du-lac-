@@ -12,6 +12,7 @@
     "@netlify/identity": "latest"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "leaflet": "1.9.4"
   }
 }
