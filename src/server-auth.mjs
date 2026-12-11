@@ -1,5 +1,5 @@
-// Server-controlled role and deployment allowlist must both authorize an administrator.
-export function isAllowedAdmin(user, allowedEmails) {
- const allow=String(allowedEmails||'').toLowerCase().split(',').map(email=>email.trim()).filter(Boolean);
- return !!user && Array.isArray(user.roles) && user.roles.includes('admin') && allow.includes(String(user.email||'').toLowerCase());
+// Both checks are server-side. The verified Identity email must match the owner.
+export function isAllowedAdmin(user,allowedEmails){
+ const owner="lpdrolet@gmail.com";
+ return !!user && Array.isArray(user.roles) && user.roles.includes("admin") && String(user.email||"").trim().toLowerCase()===owner;
 }

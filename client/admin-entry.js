@@ -1,4 +1,5 @@
-import {getUser,oauthLogin,logout,handleAuthCallback} from "@netlify/identity";
+import {getUser,logout} from "@netlify/identity";
+import {renderLogin,handleIdentityEntry} from "./auth-ui.js";
 const D=window.DOMAIN_DATA||{lots:[]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -10,10 +11,7 @@ async function api(route,opts={}){
  if(!res.ok){const data=await res.json().catch(()=>({}));throw new Error(data.error||"Erreur serveur "+res.status)}
  return res.json();
 }
-function noAuth(){
- $("admin-area").innerHTML='<div class="panel form-panel"><div class="eyebrow">ESPACE PRIVÉ</div><h2>Accès administrateur</h2><p>Connexion par compte Google autorisé. Seuls les utilisateurs ayant le rôle <b>admin</b> peuvent consulter ou modifier les données.</p><button id="google-login" class="btn btn-dark">Se connecter avec Google →</button><p class="tiny" style="margin-top:16px">Nécessite l’activation de Netlify Identity, du fournisseur Google et de l’inscription sur invitation dans le tableau de bord Netlify.</p></div>';
- $("google-login").addEventListener("click",()=>{oauthLogin("google")});
-}
+function noAuth(){renderLogin($("admin-area"),{admin:true});}
 function deny(msg){
  $("admin-area").innerHTML='<div class="panel form-panel"><h2>Accès restreint</h2><p>'+esc(msg)+'</p><p>Le rôle administrateur doit être attribué par le responsable de Netlify Identity, jamais par le navigateur.</p><button class="btn btn-outline" id="signout">Se déconnecter</button></div>';
  $("signout").addEventListener("click",async()=>{await logout();location.reload()});
@@ -80,12 +78,12 @@ async function drawFinance(){
 async function init(){
  $("site-header").innerHTML='<div class="sitebar">DOMAINE DES VILLAS DU LAC · ESPACE ADMINISTRATION</div><header class="header"><div class="wrap header-inner"><a class="logo" href="/index.html"><img src="/assets/domaine-logo.webp" alt="Logo"><div class="brand">DOMAINE DES VILLAS DU LAC<span>GESTION DES TERRAINS</span></div></a><a href="/index.html" class="btn btn-outline btn-sm">Retour au site ↗</a></div></header>';
  $("site-footer").innerHTML='<footer class="footer"><div class="wrap"><p class="tiny">Administration privée. Ne jamais publier de documents d’offres, dossiers fiscaux ou données foncières personnelles dans le dépôt public.</p></div></footer>';
- try{await handleAuthCallback();const user=await getUser();if(!user)return noAuth();
+ try{if(await handleIdentityEntry($("admin-area")))return;const user=await getUser();if(!user)return noAuth();
    $("admin-message").textContent="Vérification des droits administrateur…";
    await api("");const stored=await api("?resource=listings");edits=stored.lots||{};drawAdmin(user);setAlert("");
  }catch(e){const message=String(e.message||e);
    if(message.includes("403")||message.includes("administrateur")||message.includes("réservé"))deny(message);
-   else {noAuth();setAlert("Authentification indisponible ou non activée. Configurez Netlify Identity (Google / inscription par invitation) avant la première connexion.");console.error(e)}
+   else {noAuth();setAlert("Authentification indisponible ou non activée. Vérifiez la configuration Netlify Identity et l’activation du compte.");console.error(e)}
  }
 }
 document.addEventListener("DOMContentLoaded",init);

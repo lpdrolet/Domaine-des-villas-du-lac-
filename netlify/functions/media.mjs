@@ -1,12 +1,10 @@
 import {getUser} from "@netlify/identity";
+import {isAllowedAdmin} from "../../src/server-auth.mjs";
 import {getStore} from "@netlify/blobs";
 import {randomUUID} from "node:crypto";
 const fail=(message,status)=>Response.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 const store=()=>getStore({name:"domaine-public-media",consistency:"strong"});
-const adminAllowed=async()=>{
- const user=await getUser();const allow=(Netlify.env.get("ADMIN_ALLOWED_EMAILS")||"").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
- return !!user?.roles?.includes("admin")&&allow.includes(String(user.email||"").toLowerCase());
-};
+const adminAllowed=async()=>isAllowedAdmin(await getUser());
 export default async function handler(req){
  const url=new URL(req.url);
  if(req.method==="GET"){

@@ -1,16 +1,13 @@
 import {getUser} from "@netlify/identity";
+import {isAllowedAdmin} from "../../src/server-auth.mjs";
 import {getStore} from "@netlify/blobs";
 const headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 const json=(obj,status=200)=>Response.json(obj,{status,headers});
 const ids=new Set(["1800347","1800348","1800385","1800387","1800388","1800389","1800390","1800391","1800392","1800393","1800394","1800395","1800411","1800412","1800413","1800414"]);
-const emailAllowed=user=>{
- const allow=(Netlify.env.get("ADMIN_ALLOWED_EMAILS")||"").toLowerCase().split(",").map(v=>v.trim()).filter(Boolean);
- return allow.length>0 && allow.includes(String(user?.email||"").toLowerCase());
-};
 export default async function handler(req){
  let user;try{user=await getUser()}catch(e){return json({error:"Connexion Identity indisponible"},401)}
  if(!user)return json({error:"Authentification nécessaire"},401);
- if(!user.roles?.includes("admin")||!emailAllowed(user))return json({error:"Compte non autorisé. Vérifier le rôle admin et ADMIN_ALLOWED_EMAILS dans Netlify."},403);
+ if(!isAllowedAdmin(user))return json({error:"Accès administrateur réservé au propriétaire autorisé."},403);
  const store=getStore({name:"domaine-public",consistency:"strong"});
  if(req.method==="GET"){
   const resource=new URL(req.url).searchParams.get("resource");

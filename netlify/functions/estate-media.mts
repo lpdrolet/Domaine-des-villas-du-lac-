@@ -3,7 +3,7 @@ import {getUser} from "@netlify/identity";
 import {getStore} from "@netlify/blobs";
 const types=["image/jpeg","image/png","image/webp","application/pdf"];
 async function authorizeAdmin(){
- try{const u=await getUser();return isAllowedAdmin(u,Netlify.env.get("ADMIN_ALLOWED_EMAILS"));}catch{return false}
+ try{const u=await getUser();return isAllowedAdmin(u);}catch{return false}
 }
 export default async function handler(req:Request){
  const store=getStore({name:"domaine-media",consistency:"strong"});

@@ -30,17 +30,16 @@ test('hidden listing public API omits description price and media',async()=>{
  const res=await context.handler(new Request('https://example.com/.netlify/functions/public-content'));const json=await res.json();
  assert.deepEqual(json.lots['1800388'],{visible:false});
 });
-test('admin authorization requires both approved email and server admin role',async()=>{
+test('only the owner with admin role may administer',async()=>{
  const {isAllowedAdmin}=await import('../src/server-auth.mjs');
- assert.equal(isAllowedAdmin({email:'owner@example.com',roles:['admin']},''),false);
- assert.equal(isAllowedAdmin({email:'other@example.com',roles:['admin']},'owner@example.com'),false);
- assert.equal(isAllowedAdmin({email:'owner@example.com',roles:['client']},'owner@example.com'),false);
- assert.equal(isAllowedAdmin({email:'OWNER@example.com',roles:['admin']},' owner@example.com '),true);
- assert.equal(isAllowedAdmin(null,'owner@example.com'),false);
+ assert.equal(isAllowedAdmin({email:'other@example.com',roles:['admin']}),false);
+ assert.equal(isAllowedAdmin({email:'lpdrolet@gmail.com',roles:['client']}),false);
+ assert.equal(isAllowedAdmin({email:'LPDrolet@gmail.com',roles:['admin']}),true);
+ assert.equal(isAllowedAdmin(null),false);
 });
 test('legacy mutation APIs enforce the same email allowlist and same-origin contract',()=>{
  for(const file of ['netlify/functions/estate-admin.mts','netlify/functions/estate-media.mts']){
-  const code=read(file);assert.match(code,/isAllowedAdmin/);assert.match(code,/ADMIN_ALLOWED_EMAILS/);assert.match(code,/req.headers.get\("origin"\)/);
+  const code=read(file);assert.match(code,/isAllowedAdmin/);assert.doesNotMatch(code,/ADMIN_ALLOWED_EMAILS/);assert.match(code,/req.headers.get\("origin"\)/);
  }
 });
 
@@ -78,7 +77,8 @@ test('public scripts no longer include project financial assumptions or public f
 test('finance API rejects unauthorized users before accessing private store',async()=>{
  const code=read('netlify/functions/admin-api.mjs').replace(/^import .*;$/gm,'').replace('export default async function handler','async function handler');
  for(const [user,status] of [[null,401],[{email:'client@example.com',roles:['client']},403],[{email:'other@example.com',roles:['admin']},403]]){
- const ctx={Response,URL,Netlify:{env:{get:()=> 'owner@example.com'}},getUser:async()=>user,getStore:()=>{throw Error('Unauthorized store access')}};
+ const {isAllowedAdmin}=await import('../src/server-auth.mjs');
+ const ctx={isAllowedAdmin,Response,URL,Netlify:{env:{get:()=> 'owner@example.com'}},getUser:async()=>user,getStore:()=>{throw Error('Unauthorized store access')}};
  vm.runInNewContext(code+'\nthis.handler=handler;',ctx);const res=await ctx.handler(new Request('https://example.com/.netlify/functions/admin-api?resource=finance'));assert.equal(res.status,status);
  }
 });

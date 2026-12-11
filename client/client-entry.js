@@ -1,4 +1,5 @@
-import {getUser,oauthLogin,logout,handleAuthCallback} from "@netlify/identity";
+import {getUser,logout} from "@netlify/identity";
+import {renderLogin,handleIdentityEntry} from "./auth-ui.js";
 const D=window.DOMAIN_DATA||{lots:[]},$=id=>document.getElementById(id);
 const escape=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const api=async(body)=>{const r=await fetch("/.netlify/functions/client-api",{method:body?"POST":"GET",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body?JSON.stringify(body):undefined});const x=await r.json();if(!r.ok)throw Error(x.error||"Erreur serveur");return x};
@@ -23,7 +24,7 @@ function draw(){
 async function init(){
  $("client-header").innerHTML='<div class="sitebar">DOMAINE DES VILLAS DU LAC · ESPACE CLIENT</div><header class="header"><div class="wrap header-inner"><a class="logo" href="/"><img src="/assets/domaine-logo.webp" alt="Logo"><div class="brand">DOMAINE DES VILLAS DU LAC<span>MON DOSSIER</span></div></a><a class="btn btn-outline btn-sm" href="/terrains.html">Les terrains</a></div></header>';
  $("client-footer").innerHTML='<footer class="footer"><div class="wrap"><p>Les superficies et la constructibilité restent à vérifier. Les documents privés ne sont accessibles qu’aux comptes autorisés.</p></div></footer>';
- try{await handleAuthCallback();const user=await getUser();if(!user){$("client-root").innerHTML='<div class="wrap"><div class="panel form-panel"><span class="eyebrow">ACCÈS CLIENT</span><h1 style="font-size:2.8rem">Suivez votre projet immobilier.</h1><p>Connectez-vous avec Google pour enregistrer vos favoris et retrouver vos demandes.</p><button class="btn btn-dark" id="google-btn">Continuer avec Google</button><p class="tiny">La connexion doit d’abord être activée dans Netlify Identity.</p></div></div>';$("google-btn").onclick=()=>oauthLogin("google");return}
+ try{if(await handleIdentityEntry($("client-root")))return;const user=await getUser();if(!user){renderLogin($("client-root"));return}
  state=await api();await render(user);
  }catch(e){$("client-root").innerHTML='<div class="wrap"><div class="panel form-panel"><h2>Connexion temporairement indisponible</h2><p>'+escape(e.message)+'</p><a class="btn btn-outline" href="/contact.html">Contacter le projet</a></div></div>'}
 }

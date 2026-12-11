@@ -167,6 +167,7 @@ function renderContact(){
  });
 }
 async function init(){
+ if(PAGE==='home' && typeof location.hash==='string' && /(?:^#|[&])(?:access_token|confirmation_token|invite_token|recovery_token|email_change_token)=/.test(location.hash)){location.replace('/client.html'+location.hash);return;}
  shell();try{
   const [geoR,pubR]=await Promise.all([fetch("/assets/lots-geo.json"),fetch("/.netlify/functions/public-content").catch(()=>null)]);
   if(geoR.ok){const geo=await geoR.json();for(const f of geo.features||[])geomByLot.set(f.properties.lot,f)}

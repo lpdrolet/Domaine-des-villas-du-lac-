@@ -30,7 +30,7 @@ export default async function handler(req:Request){
  try{
   const user=await getUser();
   if(!user)return unauth();
-  if(!isAllowedAdmin(user,Netlify.env.get("ADMIN_ALLOWED_EMAILS")))return Response.json({error:"Accès interdit : rôle administrateur requis."},{status:403,headers:{"Cache-Control":"no-store"}});
+  if(!isAllowedAdmin(user))return Response.json({error:"Accès interdit : rôle administrateur requis."},{status:403,headers:{"Cache-Control":"no-store"}});
   if(["PUT","DELETE"].includes(req.method)&&req.headers.get("origin")!==new URL(req.url).origin)return Response.json({error:"Origine interdite"},{status:403});
   const store=getStore({name:"domaine-listings",consistency:"strong"});
   if(req.method==="GET"){
