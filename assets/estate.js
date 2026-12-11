@@ -52,7 +52,7 @@ function renderHome(){
  +'<section class="dream-section dream-map-section" id="le-domaine"><div class="wrap dream-split dream-map-grid"><div><span class="dream-kicker dark-kicker">UN EMPLACEMENT À DÉCOUVRIR</span><h2>Entre ville, forêt<br>et lac Magog.</h2><p>Explorez le véritable périmètre cadastral du domaine dans le secteur de la rue des Villas, à Deauville.</p><div class="button-bar">'+btn("Carte des terrains","/carte.html","btn-primary")+'<a href="'+satellite+'" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Vue satellite ↗</a></div><p class="tiny">Plan cadastral indicatif. Aucun accès privé au lac ni vue sur l’eau n’est garanti.</p></div><div class="dream-map-card"><div class="dream-map-label">LE DOMAINE · CARTE INTERACTIVE</div><div id="map-main" role="region" aria-label="Carte interactive des parcelles"></div><div class="dream-map-caption">Limites cadastrales indicatives · Fond OpenStreetMap</div></div></div></section>'
  +'<section class="dream-section"><div class="wrap"><span class="dream-kicker dark-kicker">LES TERRAINS</span><div class="dream-heading"><h2>Votre maison commence ici.</h2><p>Découvrez les parcelles à l’étude, comparez les superficies et conservez vos favoris.</p></div><div class="lot-grid">'+D.lots.filter(visible).slice(0,3).map(lotCard).join("")+'</div><div class="marketing-center">'+btn("Découvrir tous les terrains","/client.html","btn-primary")+'</div></div></section>'
  +'<section class="dream-final"><div class="wrap"><span class="dream-kicker">NATURE · LAC · PROXIMITÉ</span><h2>Imaginez votre quotidien ici.</h2><p>Parlons de votre future maison et de vos besoins. Manifestez votre intérêt dès maintenant, sans engagement.</p><div class="button-bar">'+btn("Demander une visite","/contact.html?objet=visite","btn-gold")+btn("Nous joindre","/contact.html","btn-glass")+'</div><small>Les demandes de visite sont soumises à confirmation. Disponibilité, accès, travaux et constructibilité à valider.</small></div></section>';
- scheduleHomeMap();
+ mountMap("map-main",null,false);
 }
 function renderCollection(){
  $("main").innerHTML=headline("LA COLLECTION · DEAUVILLE","Trouvez votre futur chez-vous.","Explorez les terrains du domaine, leurs superficies et leurs contours cadastraux. Chaque fiche propose un accès à sa vue satellite.")
@@ -171,52 +171,6 @@ function renderContact(){
  finally{button.disabled=false;}
  });
 }
-function scheduleHomeMap() {
- const target = $("map-main");
- if (!target) return;
- fallbackSVG(target, null);
- if (!geomByLot.size) return;
-
- async function loadMap() {
-  if (!window.L) {
-   const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet";
-   const css = document.createElement("link");
-   css.rel = "stylesheet";
-   css.href = base + ".css";
-   css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
-   css.crossOrigin = "anonymous";
-
-   const script = document.createElement("script");
-   script.src = base + ".js";
-   script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
-   script.crossOrigin = "anonymous";
-
-   try {
-    await Promise.all([css, script].map(resource => new Promise((resolve, reject) => {
-     resource.addEventListener("load", resolve, {once: true});
-     resource.addEventListener("error", reject, {once: true});
-     document.head.appendChild(resource);
-    })));
-   } catch {
-    return; // The local cadastral plan remains usable when Leaflet is unavailable.
-   }
-  }
-  target.replaceChildren();
-  mountMap("map-main", null, false);
- }
-
- if (!("IntersectionObserver" in window)) {
-  void loadMap();
-  return;
- }
- const observer = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.isIntersecting)) return;
-  observer.disconnect();
-  void loadMap();
- }, {rootMargin: "200px"});
- observer.observe(target);
-}
-
 async function loadGeometry() {
  const response = await fetch("/assets/lots-geo.json");
  if (!response.ok) return;
