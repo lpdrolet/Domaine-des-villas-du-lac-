@@ -82,3 +82,15 @@ test('finance API rejects unauthorized users before accessing private store',asy
  vm.runInNewContext(code+'\nthis.handler=handler;',ctx);const res=await ctx.handler(new Request('https://example.com/.netlify/functions/admin-api?resource=finance'));assert.equal(res.status,status);
  }
 });
+
+test('business plan is private and requires owner role for read and write',async()=>{
+ const code=read('netlify/functions/admin-api.mjs').replace(/^import .*;$/gm,'').replace('export default async function handler','async function handler');
+ const {isAllowedAdmin}=await import('../src/server-auth.mjs');
+ for(const [user,status] of [[null,401],[{email:'client@example.com',roles:['client']},403],[{email:'other@example.com',roles:['admin']},403]]){
+ const ctx={isAllowedAdmin,Response,URL,getUser:async()=>user,getStore:()=>{throw Error('Unauthorized store access')}};
+ vm.runInNewContext(code+'\nthis.handler=handler;',ctx);
+ for(const req of [new Request('https://example.com/.netlify/functions/admin-api?resource=business-plan'),new Request('https://example.com/.netlify/functions/admin-api',{method:'POST',headers:{origin:'https://example.com'},body:JSON.stringify({action:'saveBusinessPlan'})})])assert.equal((await ctx.handler(req)).status,status);
+ }
+ assert.match(read('client/admin-entry.js'),/data-admin-section="plan"/);
+ assert.doesNotMatch(read('assets/data.js'),/saveBusinessPlan|domaine-business-plan-prive/);
+});
