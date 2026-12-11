@@ -49,6 +49,8 @@ window.DOMAIN_DATA = {
   "lots": [
     {
       "id": "1800347",
+      "saleRate": 4.75,
+      "saleCategory": "Vue sur le lac",
       "label": "1 800 347",
       "area": 11418.207,
       "perimeter": 426.5,
@@ -61,6 +63,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800348",
+      "saleRate": 4.75,
+      "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 348",
       "area": 1571.796,
       "perimeter": 173.1,
@@ -73,6 +77,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800385",
+      "saleRate": 4.75,
+      "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 385",
       "area": 4369.722,
       "perimeter": 269.9,
@@ -85,6 +91,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800387",
+      "saleRate": 4.75,
+      "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 387",
       "area": 3484.041,
       "perimeter": 243.9,
@@ -97,6 +105,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800388",
+      "saleRate": 4.75,
+      "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 388",
       "area": 3484.047,
       "perimeter": 243.9,
@@ -109,6 +119,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800389",
+      "saleRate": 4.75,
+      "saleCategory": "Potentiel de vue sur le lac",
       "label": "1 800 389",
       "area": 3484.042,
       "perimeter": 237.6,
@@ -121,6 +133,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800390",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 390",
       "area": 5392.521,
       "perimeter": 310.1,
@@ -133,6 +147,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800391",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 391",
       "area": 3424.539,
       "perimeter": 238.3,
@@ -145,6 +161,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800392",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 392",
       "area": 3484.044,
       "perimeter": 243.9,
@@ -157,6 +175,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800393",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 393",
       "area": 3484.043,
       "perimeter": 243.9,
@@ -169,6 +189,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800394",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 394",
       "area": 3484.044,
       "perimeter": 243.9,
@@ -181,6 +203,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800395",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 395",
       "area": 3484.048,
       "perimeter": 243.9,
@@ -193,6 +217,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800411",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 411",
       "area": 3065.953,
       "perimeter": 225.6,
@@ -205,6 +231,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800412",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 412",
       "area": 3065.958,
       "perimeter": 225.6,
@@ -217,6 +245,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800413",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 413",
       "area": 3241.238,
       "perimeter": 232.3,
@@ -229,6 +259,8 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800414",
+      "saleRate": 4.65,
+      "saleCategory": "Sans vue sur le lac",
       "label": "1 800 414",
       "area": 5373.723,
       "perimeter": 318.2,

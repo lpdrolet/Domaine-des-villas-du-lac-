@@ -77,6 +77,6 @@ export default async function handler(req){
  if(photoUrl&&(!/^https:\/\/[^\s<>"']+$/i.test(photoUrl)))return json({error:"Lien photo HTTPS requis"},400);
  if(documentUrl&&(!/^https:\/\/[^\s<>"']+$/i.test(documentUrl)))return json({error:"Lien PDF HTTPS requis"},400);
  const updatedAt=new Date().toISOString();
- await store.setJSON("lot-"+lot,{status,subtitle,photoUrl,documentUrl,price,visible,updatedAt,updatedBy:user.id});
+ await store.setJSON("lot-"+lot,{status,subtitle,photoUrl,documentUrl,price,priceOverrideCurrent:price!==null,visible,updatedAt,updatedBy:user.id});
  return json({ok:true,updatedAt});
 }

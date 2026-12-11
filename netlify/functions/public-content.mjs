@@ -8,7 +8,7 @@ export default async function handler(req){
  const v=await store.get("lot-"+id,{type:"json"});if(!v)continue;
  if(v.visible===false){lots[id]={visible:false};continue;}
  const price=Number.isInteger(v.price)&&v.price>=1000&&v.price<=10000000?v.price:null;
- lots[id]={status:["Disponible","Réservé","Vendu","Information sur demande"].includes(v.status)?v.status:"Information sur demande",subtitle:String(v.subtitle||"").slice(0,300),price,photoUrl:typeof v.photoUrl==="string"&&/^https:\/\//.test(v.photoUrl)?v.photoUrl:"",documentUrl:typeof v.documentUrl==="string"&&/^https:\/\//.test(v.documentUrl)?v.documentUrl:"",visible:v.visible!==false};
+ lots[id]={status:["Disponible","Réservé","Vendu","Information sur demande"].includes(v.status)?v.status:"Information sur demande",subtitle:String(v.subtitle||"").slice(0,300),price,priceOverrideCurrent:v.priceOverrideCurrent===true,photoUrl:typeof v.photoUrl==="string"&&/^https:\/\//.test(v.photoUrl)?v.photoUrl:"",documentUrl:typeof v.documentUrl==="string"&&/^https:\/\//.test(v.documentUrl)?v.documentUrl:"",visible:v.visible!==false};
  }
  return Response.json({lots},{headers:{"Cache-Control":"public, max-age=60","X-Content-Type-Options":"nosniff"}});
  }catch(e){console.error("public listings unavailable",e);return Response.json({lots:{}},{headers:{"Cache-Control":"no-store"}})}

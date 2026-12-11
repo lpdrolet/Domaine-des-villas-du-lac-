@@ -118,3 +118,8 @@ test('visit requests retain their subject in the administrator message', async (
 });
 
 test('all 16 parcels have measured indicative envelopes and environmental caveats',async()=>{const d={window:{}};vm.runInNewContext(read('assets/data.js'),d);for(const l of d.window.DOMAIN_DATA.lots){assert.ok(l.envelopeWidthM>0&&l.envelopeLengthM>=l.envelopeWidthM);assert.ok(l.environmentCheck);assert.match(read('assets/lot-views/'+l.id+'.svg'),/ENVELOPPE APPROX/)}const {element}=await site('lot');const h=element('main').innerHTML;assert.match(h,/Superficie en acres/);assert.match(h,/Superficie aménageable nette/);assert.match(h,/non une façade réglementaire/);assert.match(h,/Vigilance documentaire préliminaire/);});
+
+
+test('pricing grid matches the approved lake-view classification and excludes 348 from public asking prices',async()=>{
+ const data={window:{}};vm.runInNewContext(read('assets/data.js'),data);const lots=data.window.DOMAIN_DATA.lots;const premium=lots.filter(l=>l.saleRate===4.75).map(l=>l.id);assert.deepEqual(Array.from(premium),["1800347","1800348","1800385","1800387","1800388","1800389"]);assert.equal(lots.filter(l=>l.saleRate===4.65).length,10);const gross=lots.filter(l=>l.id!=="1800348").reduce((sum,l)=>sum+Math.round(Math.round(l.area/0.3048**2*100)/100*l.saleRate*100),0);assert.equal(gross,321857936);const {element}=await site('lot');assert.match(element('main').innerHTML,/4,75/);assert.match(element('main').innerHTML,/178[\s\u00a0\u202f]134/);
+});
