@@ -23,10 +23,10 @@ function intro(title, summary, links) {
 function home() {
   return `<section class="dream-hero"><div class="dream-hero-copy">
     <span class="dream-kicker">DEAUVILLE · SHERBROOKE · ESTRIE</span>
-    <h1>Vivre la nature.<br><em>À deux pas de la ville et du lac.</em></h1>
-    <p>Imaginez construire votre maison dans un environnement boisé, près du lac Magog et des services de Sherbrooke. Un espace pour vivre à votre rythme, en famille.</p>
-    <div class="button-bar"><a class="btn btn-gold" href="/client.html">Découvrir les terrains</a><a class="btn btn-glass" href="/contact.html?objet=visite">Demander une visite</a></div>
-    <p class="dream-hero-note">Terrains à l’étude · Projet résidentiel en développement</p>
+    <h1>Vivre la nature.<br><em>Près du lac Magog.</em></h1>
+    <p>Des terrains à l’étude dans un cadre boisé, à Deauville. Imaginez votre future maison entre le lac Magog et les services de Sherbrooke.</p>
+    <div class="button-bar"><a class="btn btn-gold" href="/terrains.html">Découvrir les terrains</a><a class="btn btn-glass" href="/contact.html?objet=visite">Demander une visite</a></div>
+    <p class="dream-hero-note">Projet résidentiel en développement</p>
   </div><figure class="dream-hero-image"><img src="/assets/domaine-inspiration-maison.webp" width="512" height="520" alt="Inspiration architecturale : maison contemporaine entourée d’arbres" fetchpriority="high"><figcaption>Illustration d’inspiration générée par IA · Maison non construite</figcaption></figure></section>
   <section class="dream-section" id="style-de-vie"><div class="wrap"><h2>Plus d’espace. Plus de nature.</h2><p>Le domaine envisage des terrains résidentiels sans réseaux municipaux d’aqueduc et d’égout, sous réserve des validations nécessaires.</p></div></section>
   <section class="dream-section" id="le-domaine"><div class="wrap"><h2>Entre ville, forêt et lac Magog</h2><p>Explorez le périmètre cadastral indicatif du domaine, dans le secteur de la rue des Villas à Deauville. Aucun accès privé au lac ni vue sur l’eau n’est garanti.</p><p>${mapLink} · ${projectLink}</p></div></section>`;
