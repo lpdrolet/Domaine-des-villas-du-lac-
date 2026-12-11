@@ -7,6 +7,7 @@ export default async function handler(req){
  if(origin && origin!==new URL(req.url).origin)return json({error:"Origine interdite"},403);
  if(Number(req.headers.get("content-length")||0)>10000)return json({error:"Demande trop grande"},413);
  let body;try{body=await req.json()}catch{return json({error:"Contenu invalide"},400)}
+ if(!body || typeof body!=="object" || Array.isArray(body))return json({error:"Contenu invalide"},400);
  if(body.website)return json({ok:true});
  const name=String(body.name||"").trim().slice(0,100);
  const email=String(body.email||"").trim().slice(0,200);
@@ -15,9 +16,11 @@ export default async function handler(req){
  const lot=String(body.lot||"").trim().slice(0,8);
  const kind=String(body.kind||"autre").trim().slice(0,40);
  if(name.length<2||!/^.+@.+\..+$/.test(email)||message.length<10)return json({error:"Champs invalides"},400);
+ const subject=body.subject==="visite"?"Demande de visite":body.subject==="financement"?"Dossier financement":"";
+ const leadMessage=subject?subject+"\n\n"+message:message;
  const now=new Date().toISOString(),id=randomUUID();
  try {
-  await getStore("domaine-leads").setJSON("lead/"+id,{id,name,email,phone,lot,kind,message,createdAt:now,status:"nouveau"});
+  await getStore("domaine-leads").setJSON("lead/"+id,{id,name,email,phone,lot,kind,message:leadMessage,createdAt:now,status:"nouveau"});
   return json({ok:true});
  }catch(e){console.error("lead storage failure",e);return json({error:"Serveur indisponible"},503)}
 }

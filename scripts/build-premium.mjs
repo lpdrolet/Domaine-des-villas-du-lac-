@@ -6,16 +6,16 @@ import {build} from "esbuild";
 import {publicRoutes, renderPublicHtml} from "./public-html.mjs";
 const root=process.cwd(),dist=path.join(root,"dist");
 fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
-const estateVersion = createHash("sha256")
- .update(fs.readFileSync(path.join(root, "assets/estate.js")))
- .digest("hex").slice(0, 12);
-const versionScripts = html => html.replace(/(\bsrc="\/assets\/estate\.js)(?:\?[^"]*)?"/g,
- (_, url) => url + "?v=" + estateVersion + '"');
+const estateVersions = Object.fromEntries(["estate.js", "estate.css"].map(name => [
+ name, createHash("sha256").update(fs.readFileSync(path.join(root, "assets", name))).digest("hex").slice(0, 12),
+]));
+const versionAssets = html => html.replace(/(\b(?:src|href)="\/assets\/(estate\.(?:js|css)))(?:\?[^"]*)?"/g,
+ (_, url, name) => url + "?v=" + estateVersions[name] + '"');
 
 for (const name of fs.readdirSync(root).filter(s => s.endsWith(".html") || s === "_redirects" || s === "robots.txt")) {
  const source = path.join(root, name);
  const destination = path.join(dist, name);
- if (name.endsWith(".html")) fs.writeFileSync(destination, versionScripts(renderPublicHtml(name, fs.readFileSync(source, "utf8"))));
+ if (name.endsWith(".html")) fs.writeFileSync(destination, versionAssets(renderPublicHtml(name, fs.readFileSync(source, "utf8"))));
  else fs.copyFileSync(source, destination);
 }
 fs.cpSync(path.join(root,"assets"),path.join(dist,"assets"),{recursive:true});
@@ -28,7 +28,7 @@ if(lots.length!==16)throw Error("16 terrains attendus");
 for(const lot of lots){
  const source=root+"/terrains/"+lot.id+".html";
  if(!fs.existsSync(source))throw Error("Fiche manquante : "+lot.id);
- fs.writeFileSync(dist+"/terrains/"+lot.id+".html", versionScripts(fs.readFileSync(source, "utf8")));
+ fs.writeFileSync(dist+"/terrains/"+lot.id+".html", versionAssets(fs.readFileSync(source, "utf8")));
 }
 await build({entryPoints:{"admin":root+"/client/admin-entry.js","client":root+"/client/client-entry.js"},outdir:dist+"/assets",outExtension:{".js":".bundle.js"},bundle:true,minify:true,platform:"browser",format:"esm",target:"es2022",logLevel:"info"});
 const domain="https://domaine-des-villas-du-lac.netlify.app";

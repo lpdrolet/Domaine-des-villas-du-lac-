@@ -25,7 +25,7 @@ for (const file of ['index.html', 'terrains.html', 'carte.html', 'voirie.html', 
  assert.match(html, /<main id="main">[\s\S]*?<h1>[\s\S]+?<\/h1>[\s\S]*?<\/main>/, file);
  assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), file);
  assert.equal(sitemap.includes('<loc>' + url + '</loc>'), publicRoutes.includes(new URL(url).pathname), file);
- if (file !== 'carte.html') assert.doesNotMatch(html, /unpkg\.com\/leaflet/, file);
+ if (file !== 'carte.html' && file !== 'projet.html') assert.doesNotMatch(html, /unpkg\.com\/leaflet/, file);
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const data = home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/);

@@ -59,7 +59,7 @@ export function renderPublicHtml(file, html) {
     .replace('<div id="site-footer"></div>', `<div id="site-footer"><footer class="footer"><nav class="wrap" aria-label="Navigation du domaine">${[lotIndex, mapLink, projectLink, roadLink, contactLink].join(' · ')}</nav></footer></div>`)
     .replace('<noscript>JavaScript nécessaire pour afficher les fiches interactives.</noscript>', '');
 
-  if (file !== 'carte.html') {
+  if (file !== 'carte.html' && file !== 'projet.html') {
     html = html.replace(/<link[^>]+href="https:\/\/unpkg\.com\/leaflet@[^"]+"[^>]*>/g, '')
       .replace(/<script[^>]+src="https:\/\/unpkg\.com\/leaflet@[^"]+"[^>]*><\/script>/g, '');
   }
