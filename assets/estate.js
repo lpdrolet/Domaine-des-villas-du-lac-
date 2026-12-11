@@ -203,6 +203,9 @@ async function init() {
   }
  }
  renderers[page]();
+ if (page === "home" && ["#le-domaine", "#style-de-vie"].includes(location.hash)) {
+  $(location.hash.slice(1))?.scrollIntoView();
+ }
 }
 
 document.addEventListener("DOMContentLoaded",init);
