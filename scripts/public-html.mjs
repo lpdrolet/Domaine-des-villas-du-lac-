@@ -14,22 +14,22 @@ const pages = {
   'contact.html': ['Contacter le Domaine des villas du lac', 'Transmettez à la Société des Villas vos questions sur les parcelles et le développement à Deauville, Sherbrooke. Le formulaire de demande utilise JavaScript.', [lotIndex, projectLink]],
 };
 
-export const publicRoutes = ['/', ...Object.keys(pages).map(file => '/' + file)];
+export const publicRoutes = ['/', '/terrains.html', '/carte.html', '/projet.html', '/contact.html'];
 
 function intro(title, summary, links) {
   return `<section class="headline"><div class="wrap"><h1>${title}</h1><p>${summary}</p><div class="button-bar">${links.join(' · ')}</div></div></section>`;
 }
 
 function home() {
-  return `<section class="hero marketing-hero"><div class="wrap marketing-grid">
-    <div class="marketing-copy"><span class="eyebrow light-eyebrow">DEAUVILLE · ESTRIE · QUÉBEC</span>
-    <p class="marketing-brand">Domaine des villas du lac</p><h1>La nature comme adresse<em>.</em></h1>
-    <p class="hero-lead">Imaginez votre projet résidentiel dans un environnement boisé. Explorez les parcelles du domaine et découvrez les prochaines étapes du développement à Sherbrooke.</p>
-    <div class="button-bar"><a class="btn btn-gold" href="/terrains.html">Explorer les terrains</a><a class="btn btn-glass" href="/soumissions.html">Espace entrepreneurs</a></div>
-    <p class="hero-minor"><span>Projet en développement</span><span>Conditions de constructibilité à valider</span></p></div>
-    <div class="marketing-visual"><div class="marketing-visual-head"><strong>Explorez les parcelles</strong></div>
-    <div class="hero-cadastral map-fallback"><div>${mapLink} · ${projectLink}</div></div></div>
-  </div></section>`;
+  return `<section class="dream-hero"><div class="dream-hero-copy">
+    <span class="dream-kicker">DEAUVILLE · SHERBROOKE · ESTRIE</span>
+    <h1>Vivre la nature.<br><em>À deux pas de la ville et du lac.</em></h1>
+    <p>Imaginez construire votre maison dans un environnement boisé, près du lac Magog et des services de Sherbrooke. Un espace pour vivre à votre rythme, en famille.</p>
+    <div class="button-bar"><a class="btn btn-gold" href="/client.html">Découvrir les terrains</a><a class="btn btn-glass" href="/contact.html?objet=visite">Demander une visite</a></div>
+    <p class="dream-hero-note">Terrains à l’étude · Projet résidentiel en développement</p>
+  </div><figure class="dream-hero-image"><img src="/assets/domaine-inspiration-maison.webp" width="512" height="520" alt="Inspiration architecturale : maison contemporaine entourée d’arbres" fetchpriority="high"><figcaption>Illustration d’inspiration générée par IA · Maison non construite</figcaption></figure></section>
+  <section class="dream-section" id="style-de-vie"><div class="wrap"><h2>Plus d’espace. Plus de nature.</h2><p>Le domaine envisage des terrains résidentiels sans réseaux municipaux d’aqueduc et d’égout, sous réserve des validations nécessaires.</p></div></section>
+  <section class="dream-section" id="le-domaine"><div class="wrap"><h2>Entre ville, forêt et lac Magog</h2><p>Explorez le périmètre cadastral indicatif du domaine, dans le secteur de la rue des Villas à Deauville. Aucun accès privé au lac ni vue sur l’eau n’est garanti.</p><p>${mapLink} · ${projectLink}</p></div></section>`;
 }
 
 function structuredData() {
@@ -50,7 +50,6 @@ export function renderPublicHtml(file, html) {
   const details = pages[file];
   if (!isHome && !details) return html;
   const url = origin + (isHome ? '/' : '/' + file);
-  const title = isHome ? 'Terrains à Deauville, Sherbrooke | Domaine des villas du lac' : null;
   const loading = '<div class="loading">Chargement du domaine…</div>';
   if (!html.includes(loading)) throw new Error('Conteneur public introuvable dans ' + file);
 
@@ -65,9 +64,7 @@ export function renderPublicHtml(file, html) {
       .replace(/<script[^>]+src="https:\/\/unpkg\.com\/leaflet@[^"]+"[^>]*><\/script>/g, '');
   }
   if (isHome) {
-    html = html.replace(/<title>[^<]+<\/title>/, `<title>${title}</title>`)
-      .replace(/<meta property="og:title" content="[^"]+">/, `<meta property="og:title" content="${title}">`)
-      .replace('</head>', `<script type="application/ld+json">${structuredData()}</script></head>`);
+    html = html.replace('</head>', `<script type="application/ld+json">${structuredData()}</script></head>`);
   }
   return html;
 }

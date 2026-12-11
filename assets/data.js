@@ -17,7 +17,7 @@ window.DOMAIN_DATA = {
     "wetlandsPotentialM2": 8011.9,
     "wetlandsPotentialLots": 9,
     "zoningCentroid": "PRA1589",
-    "approval": "Projet historique évoqué, résolution originale non obtenue",
+    "approval": "Archives historiques reçues le 7 décembre 2026 : approbation historique documentée; portée actuelle à confirmer",
     "updated": "2026-10-17",
     "currentHoldingLots": 7,
     "otherGroupLots": 9,
@@ -26,7 +26,7 @@ window.DOMAIN_DATA = {
     "residentialAreaM2": 65311.966,
     "roadAreasM2": 11899.039,
     "roadMismatchM": 26,
-    "archivesStatus": "Demande transmise à Sherbrooke le 16 octobre 2026; accusé reçu; archives historiques en attente",
+    "archivesStatus": "Archives IN1450951 reçues le 7 décembre 2026; concordance cadastrale et portée actuelle à confirmer",
     "municipalNotice": "Avis du 20 février 2026, matricule 8321087597; portée sur emprises à confirmer",
     "precision": "Superficies graphiques recalculées; Infolot, titres fonciers, droits et constructibilité non certifiés",
     "roadStudyUpdated": "2026-10-18",
@@ -247,7 +247,7 @@ window.DOMAIN_DATA = {
       "priority": "P0",
       "title": "Retrouver la résolution et les plans du projet historique de Deauville",
       "owner": "Ville / archives",
-      "status": "Accusé de réception municipal obtenu; documents historiques en attente"
+      "status": "Documents historiques reçus le 7 décembre 2026; suivi municipal à poursuivre"
     },
     {
       "id": "R2",

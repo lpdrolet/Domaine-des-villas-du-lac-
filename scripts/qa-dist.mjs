@@ -1,3 +1,4 @@
+import {publicRoutes} from './public-html.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ for (const file of ['index.html', 'terrains.html', 'carte.html', 'voirie.html', 
  const url = canonicalOrigin + (file === 'index.html' ? '/' : '/' + file);
  assert.match(html, /<main id="main">[\s\S]*?<h1>[\s\S]+?<\/h1>[\s\S]*?<\/main>/, file);
  assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), file);
- assert.ok(sitemap.includes('<loc>' + url + '</loc>'), file);
+ assert.equal(sitemap.includes('<loc>' + url + '</loc>'), publicRoutes.includes(new URL(url).pathname), file);
  if (file !== 'carte.html') assert.doesNotMatch(html, /unpkg\.com\/leaflet/, file);
 }
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');

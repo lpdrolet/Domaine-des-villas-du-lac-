@@ -53,25 +53,26 @@ test('quote page preserves static form and navigation',async()=>{
  assert.match(html,/action="\/soumission-recue"/);
  assert.ok(fs.existsSync('soumission-recue.html'));
  const {element}=await site('quotes');
- assert.match(element('site-header').innerHTML,/soumissions\.html/);
+ assert.match(element('site-footer').innerHTML,/soumissions\.html/);
  assert.equal(element('main').innerHTML,'');
 });
 
-test('homepage offers distinct buyer and contractor journeys and an aerial-view link',async()=>{
- const {element}=await site('home');
- const h=element('main').innerHTML;
- assert.match(h,/La nature comme adresse/);
- assert.match(h,/href="\/soumissions\.html"/);
- assert.match(h,/href="\/terrains\.html"/);
- assert.match(h,/google\.com\/maps\/@/);
- assert.match(h,/plan cadastral indicatif/i);
- assert.match(h,/id="map-main"/);
- assert.match(h,/id="hero-map"/);
+test('homepage prioritizes buyer lifestyle and keeps contractor and admin access in the footer',async()=>{
+ const {element}=await site('home');const h=element('main').innerHTML;
+ assert.match(h,/Vivre la nature/);assert.match(h,/lac Magog/);
+ assert.match(h,/href="\/client\.html"/);assert.match(h,/objet=visite/);
+ assert.match(h,/google\.com\/maps\/@/);assert.match(h,/id="map-main"/);
+ assert.match(h,/Illustration d’inspiration générée par IA/);
+ assert.doesNotMatch(h,/Maîtrise foncière|Déposer une soumission/);
+ assert.match(element('site-footer').innerHTML,/soumissions\.html/);
+ assert.match(element('site-footer').innerHTML,/admin\.html/);
+ assert.ok(fs.existsSync('assets/domaine-inspiration-maison.webp'));
+ assert.ok(fs.existsSync('assets/domaine-inspiration-boise.webp'));
 });
 
 test('public scripts no longer include project financial assumptions or public financing route',async()=>{
  const code=read('assets/data.js');assert.doesNotMatch(code,/"priceDeveloped"|"priceRawPerSqft"/);
- const {element}=await site('home');assert.doesNotMatch(element('site-header').innerHTML,/investisseurs\.html/);assert.match(element('site-header').innerHTML,/admin\.html/);assert.match(element('site-header').innerHTML,/client\.html/);
+ const {element}=await site('home');assert.doesNotMatch(element('site-header').innerHTML,/investisseurs\.html/);assert.match(element('site-footer').innerHTML,/admin\.html/);assert.match(element('site-header').innerHTML,/client\.html/);
  for(const name of ['financement.html','investisseurs.html','finances.html'])assert.match(read(name),/admin\.html\?section=financement/);
 });
 test('finance API rejects unauthorized users before accessing private store',async()=>{
@@ -82,3 +83,17 @@ test('finance API rejects unauthorized users before accessing private store',asy
  vm.runInNewContext(code+'\nthis.handler=handler;',ctx);const res=await ctx.handler(new Request('https://example.com/.netlify/functions/admin-api?resource=finance'));assert.equal(res.status,status);
  }
 });
+
+test('business plan is private and requires owner role for read and write',async()=>{
+ const code=read('netlify/functions/admin-api.mjs').replace(/^import .*;$/gm,'').replace('export default async function handler','async function handler');
+ const {isAllowedAdmin}=await import('../src/server-auth.mjs');
+ for(const [user,status] of [[null,401],[{email:'client@example.com',roles:['client']},403],[{email:'other@example.com',roles:['admin']},403]]){
+ const ctx={isAllowedAdmin,Response,URL,getUser:async()=>user,getStore:()=>{throw Error('Unauthorized store access')}};
+ vm.runInNewContext(code+'\nthis.handler=handler;',ctx);
+ for(const req of [new Request('https://example.com/.netlify/functions/admin-api?resource=business-plan'),new Request('https://example.com/.netlify/functions/admin-api',{method:'POST',headers:{origin:'https://example.com'},body:JSON.stringify({action:'saveBusinessPlan'})})])assert.equal((await ctx.handler(req)).status,status);
+ }
+ assert.match(read('client/admin-entry.js'),/data-admin-section="plan"/);
+ assert.doesNotMatch(read('assets/data.js'),/saveBusinessPlan|domaine-business-plan-prive/);
+});
+
+test('project page reflects archive receipt and admin project is distinct from business plan',()=>{const publicCode=read('assets/estate.js'),data=read('assets/data.js'),admin=read('client/admin-entry.js');assert.match(publicCode,/Documents municipaux reçus le 7 décembre 2026/);assert.doesNotMatch(data,/archives historiques en attente/);assert.match(admin,/data-admin-section="project"/);assert.match(admin,/data-admin-section="plan"/);assert.match(admin,/function drawProject\(/);});

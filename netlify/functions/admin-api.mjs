@@ -11,6 +11,10 @@ export default async function handler(req){
  const store=getStore({name:"domaine-public",consistency:"strong"});
  if(req.method==="GET"){
   const resource=new URL(req.url).searchParams.get("resource");
+  if(resource==="business-plan"){
+   const plan=await getStore({name:"domaine-business-plan-prive",consistency:"strong"}).get("plan",{type:"json"});
+   return json({plan:plan||null});
+  }
   if(resource==="finance"){
    const privateStore=getStore({name:"domaine-finance-privee",consistency:"strong"});
    const finance=await privateStore.get("model",{type:"json"});
@@ -33,6 +37,19 @@ export default async function handler(req){
  const origin=req.headers.get("origin");if(origin!==new URL(req.url).origin)return json({error:"Origine non autorisée"},403);
  if(Number(req.headers.get("content-length")||0)>16000)return json({error:"Contenu trop volumineux"},413);
  let body;try{body=await req.json()}catch{return json({error:"JSON invalide"},400)}
+ if(body.action==="saveBusinessPlan"){
+  const sections={},milestones={};
+  const fields=["summary","acquisitions","road","sales","finance","risk","decision"],steps=["titles","municipality","environment","survey","quotes","market","funding","decision"];
+  for(const k of fields){const value=body.sections?.[k]??"";if(typeof value!=="string"||value.length>1400)return json({error:"Section trop longue ou invalide : "+k},400);sections[k]=value;}
+  for(const k of steps){const value=body.milestones?.[k]??"À faire";if(!["À faire","En cours","Bloqué","Validé"].includes(value))return json({error:"Jalon invalide : "+k},400);milestones[k]=value;}
+  const sourceUrl=String(body.sourceUrl||"").trim(),option=String(body.option||""),targetDate=String(body.targetDate||"");
+  if(sourceUrl){try{const u=new URL(sourceUrl);if(u.protocol!=="https:"||!["docs.google.com","drive.google.com"].includes(u.hostname)||u.username||u.password||sourceUrl.length>600)throw Error("URL");}catch{return json({error:"Lien HTTPS Google Docs ou Drive requis"},400);}}
+  if(!["","A","B","C","BC"].includes(option))return json({error:"Option invalide"},400);
+  if(targetDate&&(!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)||!Number.isFinite(Date.parse(targetDate))||new Date(targetDate).toISOString().slice(0,10)!==targetDate))return json({error:"Date invalide"},400);
+  const plan={sourceUrl,option,targetDate,sections,milestones,updatedAt:new Date().toISOString()};
+  await getStore({name:"domaine-business-plan-prive",consistency:"strong"}).setJSON("plan",plan);
+  return json({plan});
+ }
  if(body.action==="saveFinance"){
   const schema={targetSales:16,priceDeveloped:10000000,priceRawPerSqft:10000,saleArea:100000000,salePerSqft:10000,acquisitionCost:100000000,roadCost:100000000,otherCost:100000000};
   const finance={};
