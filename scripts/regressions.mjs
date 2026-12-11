@@ -53,25 +53,26 @@ test('quote page preserves static form and navigation',async()=>{
  assert.match(html,/action="\/soumission-recue"/);
  assert.ok(fs.existsSync('soumission-recue.html'));
  const {element}=await site('quotes');
- assert.match(element('site-header').innerHTML,/soumissions\.html/);
+ assert.match(element('site-footer').innerHTML,/soumissions\.html/);
  assert.equal(element('main').innerHTML,'');
 });
 
-test('homepage offers distinct buyer and contractor journeys and an aerial-view link',async()=>{
- const {element}=await site('home');
- const h=element('main').innerHTML;
- assert.match(h,/La nature comme adresse/);
- assert.match(h,/href="\/soumissions\.html"/);
- assert.match(h,/href="\/terrains\.html"/);
- assert.match(h,/google\.com\/maps\/@/);
- assert.match(h,/plan cadastral indicatif/i);
- assert.match(h,/id="map-main"/);
- assert.match(h,/id="hero-map"/);
+test('homepage prioritizes buyer lifestyle and keeps contractor and admin access in the footer',async()=>{
+ const {element}=await site('home');const h=element('main').innerHTML;
+ assert.match(h,/Vivre la nature/);assert.match(h,/lac Magog/);
+ assert.match(h,/href="\/client\.html"/);assert.match(h,/objet=visite/);
+ assert.match(h,/google\.com\/maps\/@/);assert.match(h,/id="map-main"/);
+ assert.match(h,/Illustration d’inspiration générée par IA/);
+ assert.doesNotMatch(h,/Maîtrise foncière|Déposer une soumission/);
+ assert.match(element('site-footer').innerHTML,/soumissions\.html/);
+ assert.match(element('site-footer').innerHTML,/admin\.html/);
+ assert.ok(fs.existsSync('assets/domaine-inspiration-maison.webp'));
+ assert.ok(fs.existsSync('assets/domaine-inspiration-boise.webp'));
 });
 
 test('public scripts no longer include project financial assumptions or public financing route',async()=>{
  const code=read('assets/data.js');assert.doesNotMatch(code,/"priceDeveloped"|"priceRawPerSqft"/);
- const {element}=await site('home');assert.doesNotMatch(element('site-header').innerHTML,/investisseurs\.html/);assert.match(element('site-header').innerHTML,/admin\.html/);assert.match(element('site-header').innerHTML,/client\.html/);
+ const {element}=await site('home');assert.doesNotMatch(element('site-header').innerHTML,/investisseurs\.html/);assert.match(element('site-footer').innerHTML,/admin\.html/);assert.match(element('site-header').innerHTML,/client\.html/);
  for(const name of ['financement.html','investisseurs.html','finances.html'])assert.match(read(name),/admin\.html\?section=financement/);
 });
 test('finance API rejects unauthorized users before accessing private store',async()=>{

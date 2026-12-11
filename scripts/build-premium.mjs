@@ -20,7 +20,7 @@ for(const lot of lots){
 }
 await build({entryPoints:{"admin":root+"/client/admin-entry.js","client":root+"/client/client-entry.js"},outdir:dist+"/assets",outExtension:{".js":".bundle.js"},bundle:true,minify:true,platform:"browser",format:"esm",target:"es2022",logLevel:"info"});
 const domain="https://domaine-des-villas-du-lac.netlify.app";
-let urls=["/","/terrains.html","/carte.html","/projet.html","/recapitulatif.html","/contact.html",...lots.map(l=>"/terrains/"+l.id+".html")];
+let urls=["/","/terrains.html","/carte.html","/projet.html","/contact.html",...lots.map(l=>"/terrains/"+l.id+".html")];
 fs.writeFileSync(dist+"/sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>"<url><loc>"+domain+u+"</loc></url>").join("\n")+"\n</urlset>\n");
 fs.writeFileSync(dist+"/robots.txt","User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /client.html\nSitemap: "+domain+"/sitemap.xml\n");
 console.log("SITE BUILD OK:",lots.length,"fiches,",urls.length,"URLs SEO.");
