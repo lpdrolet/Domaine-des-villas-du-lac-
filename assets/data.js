@@ -7,8 +7,6 @@ window.DOMAIN_DATA = {
     "title": "Société des Villas",
     "location": "Rue des Villas · Deauville · Sherbrooke",
     "targetSales": 15,
-    "priceDeveloped": 185000,
-    "priceRawPerSqft": 1.5,
     "totalRoadM": 854,
     "historicGISRoadM": 854.295,
     "existingRoadApproxM": 400,

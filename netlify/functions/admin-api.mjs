@@ -14,6 +14,11 @@ export default async function handler(req){
  const store=getStore({name:"domaine-public",consistency:"strong"});
  if(req.method==="GET"){
   const resource=new URL(req.url).searchParams.get("resource");
+  if(resource==="finance"){
+   const privateStore=getStore({name:"domaine-finance-privee",consistency:"strong"});
+   const finance=await privateStore.get("model",{type:"json"});
+   return json({finance:finance||null});
+  }
   if(resource==="leads"){
    const leadsStore=getStore("domaine-leads");
    const result=await leadsStore.list({prefix:"lead/"});const leads=[];
@@ -31,6 +36,19 @@ export default async function handler(req){
  const origin=req.headers.get("origin");if(origin!==new URL(req.url).origin)return json({error:"Origine non autorisée"},403);
  if(Number(req.headers.get("content-length")||0)>16000)return json({error:"Contenu trop volumineux"},413);
  let body;try{body=await req.json()}catch{return json({error:"JSON invalide"},400)}
+ if(body.action==="saveFinance"){
+  const schema={targetSales:16,priceDeveloped:10000000,priceRawPerSqft:10000,saleArea:100000000,salePerSqft:10000,acquisitionCost:100000000,roadCost:100000000,otherCost:100000000};
+  const finance={};
+  for(const [key,max] of Object.entries(schema)){
+   const v=body[key];if(v==null||v===""){finance[key]=null;continue;}
+   const n=Number(v);if(!Number.isFinite(n)||n<0||n>max||(key==="targetSales"&&!Number.isInteger(n)))return json({error:"Valeur financière invalide : "+key},400);
+   finance[key]=n;
+  }
+  finance.notes=String(body.notes||"").slice(0,3000);
+  finance.updatedAt=new Date().toISOString();
+  await getStore({name:"domaine-finance-privee",consistency:"strong"}).setJSON("model",finance);
+  return json({finance});
+ }
  const lot=String(body.lot||"");if(!ids.has(lot))return json({error:"Lot non répertorié au cadastre du projet"},400);
  if(body.action==="resetListing"){await store.delete("lot-"+lot);return json({ok:true,reset:true})}
  if(body.action!=="saveListing")return json({error:"Action inconnue"},400);

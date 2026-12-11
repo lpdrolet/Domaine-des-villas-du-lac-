@@ -49,3 +49,39 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+[[redirects]]
+  from = "/financement.html"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/investisseurs.html"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/finances.html"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/financement"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/investisseurs"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/finances"
+  to = "/admin.html?section=financement"
+  status = 302
+  force = true

@@ -69,3 +69,16 @@ test('homepage offers distinct buyer and contractor journeys and an aerial-view 
  assert.match(h,/id="map-main"/);
  assert.match(h,/id="hero-map"/);
 });
+
+test('public scripts no longer include project financial assumptions or public financing route',async()=>{
+ const code=read('assets/data.js');assert.doesNotMatch(code,/"priceDeveloped"|"priceRawPerSqft"/);
+ const {element}=await site('home');assert.doesNotMatch(element('site-header').innerHTML,/investisseurs\.html/);assert.match(element('site-header').innerHTML,/admin\.html/);assert.match(element('site-header').innerHTML,/client\.html/);
+ for(const name of ['financement.html','investisseurs.html','finances.html'])assert.match(read(name),/admin\.html\?section=financement/);
+});
+test('finance API rejects unauthorized users before accessing private store',async()=>{
+ const code=read('netlify/functions/admin-api.mjs').replace(/^import .*;$/gm,'').replace('export default async function handler','async function handler');
+ for(const [user,status] of [[null,401],[{email:'client@example.com',roles:['client']},403],[{email:'other@example.com',roles:['admin']},403]]){
+ const ctx={Response,URL,Netlify:{env:{get:()=> 'owner@example.com'}},getUser:async()=>user,getStore:()=>{throw Error('Unauthorized store access')}};
+ vm.runInNewContext(code+'\nthis.handler=handler;',ctx);const res=await ctx.handler(new Request('https://example.com/.netlify/functions/admin-api?resource=finance'));assert.equal(res.status,status);
+ }
+});

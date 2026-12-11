@@ -19,11 +19,12 @@ function deny(msg){
  $("signout").addEventListener("click",async()=>{await logout();location.reload()});
 }
 function drawAdmin(user){
- $("admin-area").innerHTML='<div class="panel"><div class="hrow"><div><div class="eyebrow">SESSION ADMINISTRATEUR</div><h2>Piloter les fiches et les demandes</h2><p class="tiny">Connecté : '+esc(user.email)+' · Modifications enregistrées côté serveur.</p></div><button id="logout" class="btn btn-outline btn-sm">Déconnexion</button></div><div class="button-bar" style="margin:22px 0"><button class="btn btn-primary" id="tab-lots">Fiches des terrains</button><button class="btn btn-outline" id="tab-leads">Demandes reçues</button></div><div id="admin-content"></div></div>';
+ $("admin-area").innerHTML='<div class="panel"><div class="hrow"><div><div class="eyebrow">SESSION ADMINISTRATEUR</div><h2>Piloter les fiches et les demandes</h2><p class="tiny">Connecté : '+esc(user.email)+' · Modifications enregistrées côté serveur.</p></div><button id="logout" class="btn btn-outline btn-sm">Déconnexion</button></div><div class="button-bar" style="margin:22px 0"><button class="btn btn-primary" id="tab-lots">Fiches des terrains</button><button class="btn btn-outline" id="tab-leads">Demandes reçues</button><button class="btn btn-outline" id="tab-finance">Financement privé</button><a class="btn btn-outline" href="https://app.netlify.com/projects/domaine-des-villas-du-lac/forms" target="_blank" rel="noopener noreferrer">Soumissions reçues ↗</a></div><div id="admin-content"></div></div>';
  $("logout").addEventListener("click",async()=>{await logout();location.assign("/index.html")});
  $("tab-lots").addEventListener("click",drawLots);
  $("tab-leads").addEventListener("click",drawLeads);
- drawLots();
+ $("tab-finance").addEventListener("click",drawFinance);
+ if(new URLSearchParams(location.search).get("section")==="financement")drawFinance();else drawLots();
 }
 function drawLots(){
  const items=D.lots.slice().sort((a,b)=>a.id.localeCompare(b.id));
@@ -58,6 +59,24 @@ async function drawLeads(){
   $("admin-content").innerHTML='<h3>Demandes de présentation reçues ('+leads.length+')</h3>'+(leads.length?'<div class="table-wrap"><table class="dtable"><thead><tr><th>Date</th><th>Nom</th><th>Coordonnées</th><th>Terrain</th><th>Message</th></tr></thead><tbody>'+leads.map(x=>'<tr><td>'+esc((x.createdAt||"").slice(0,16).replace("T"," "))+'</td><td>'+esc(x.name)+'</td><td><a href="mailto:'+encodeURIComponent(x.email)+'">'+esc(x.email)+'</a><br>'+esc(x.phone||"")+'</td><td>'+esc(x.lot||"Général")+'</td><td>'+esc(x.message)+'</td></tr>').join("")+'</tbody></table></div>':'<div class="empty">Aucune demande enregistrée.</div>');
  }catch(e){$("admin-content").innerHTML='<p class="warning-note">'+esc(e.message)+'</p>'}
 }
+
+const financeFields=[["targetSales","Nombre de terrains visés",1],["priceDeveloped","Prix moyen par terrain ($)",0.01],["priceRawPerSqft","Valeur brute du terrain ($/pi²)",0.01],["saleArea","Superficie vendable totale (pi²)",0.01],["salePerSqft","Prix de vente développé ($/pi²)",0.01],["acquisitionCost","Acquisitions ($)",0.01],["roadCost","Voirie ($)",0.01],["otherCost","Autres coûts, études, taxes et provisions ($)",0.01]];
+let financeRequest=0;
+async function drawFinance(){
+ const target=$("admin-content"),request=++financeRequest;
+ target.innerHTML='<div class="loading">Chargement du dossier privé…</div>';
+ try{
+ const {finance}=await api("?resource=finance");
+ if(request!==financeRequest||target.innerHTML.indexOf("Chargement du dossier privé")<0)return;
+ const f=finance||{},cad=n=>new Intl.NumberFormat("fr-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(n);
+ target.innerHTML='<div class="panel"><span class="eyebrow">CONFIDENTIEL · ADMINISTRATION</span><h2>Financement et scénarios</h2><p>Hypothèses internes, non publiées. Modifiez puis enregistrez les valeurs. Elles sont conservées dans un stockage privé, après contrôle des droits côté serveur.</p>'+(!finance?'<p class="warning-note">Aucun modèle privé enregistré. Saisissez vos hypothèses de travail pour initialiser le dossier.</p>':'<p class="tiny">Dernière mise à jour : '+esc(f.updatedAt||"")+'</p>')+'<form id="finance-form"><div class="form-grid">'+financeFields.map(([k,label,step])=>'<div class="field"><label for="finance-'+k+'">'+label+'</label><input id="finance-'+k+'" name="'+k+'" type="number" min="0" step="'+step+'" value="'+esc(f[k]??"")+'" inputmode="decimal"></div>').join("")+'</div><div class="field" style="margin-top:16px"><label for="finance-notes">Hypothèses et réserves</label><textarea id="finance-notes" name="notes" maxlength="3000">'+esc(f.notes||"")+'</textarea></div><div class="cols-2" style="margin:22px 0"><div class="panel"><h3>Ventes brutes — par terrain</h3><div class="big-amount" id="finance-gross-lot">—</div></div><div class="panel"><h3>Ventes brutes — par superficie</h3><div class="big-amount" id="finance-gross-area">—</div></div><div class="panel"><h3>Coûts saisis</h3><div class="big-amount" id="finance-cost">—</div></div><div class="panel"><h3>Écart avant coûts non saisis et fiscalité</h3><div class="big-amount" id="finance-gap">—</div></div></div><p class="tiny">Le calcul privilégie la méthode au pied carré lorsque la superficie et le prix sont renseignés. Aucun bénéfice net garanti. Les trois postes de coûts doivent être complétés pour afficher l’écart.</p><button type="submit" class="btn btn-primary">Enregistrer le modèle privé</button><p id="finance-feedback" aria-live="polite"></p></form></div><div class="cols-3" style="margin-top:22px"><div class="panel"><h3>A · Vente telle quelle</h3><p>Valorisation brute, accès et titres à confirmer.</p></div><div class="panel"><h3>B · Développement par phases</h3><p>Investissements après autorisations et soumissions.</p></div><div class="panel"><h3>C · Développement complet</h3><p>Comparer les coûts, l’échéancier et les risques.</p></div></div>';
+ const form=$("finance-form");
+ const calculate=()=>{const v=k=>{const x=form.elements[k].value;return x===""?null:Number(x)};const product=(a,b)=>a===null||b===null?null:a*b;const lot=product(v("targetSales"),v("priceDeveloped")),area=product(v("saleArea"),v("salePerSqft")),arr=["acquisitionCost","roadCost","otherCost"].map(v),cost=arr.some(x=>x===null)?null:arr.reduce((a,b)=>a+b,0),gross=area??lot;for(const [id,n] of [["finance-gross-lot",lot],["finance-gross-area",area],["finance-cost",cost],["finance-gap",gross===null||cost===null?null:gross-cost]])$(id).textContent=n===null?"—":cad(n)};
+ form.addEventListener("input",calculate);calculate();
+ form.addEventListener("submit",async e=>{e.preventDefault();const feedback=$("finance-feedback"),button=form.querySelector("button[type=submit]");button.disabled=true;feedback.textContent="Enregistrement…";try{const values=Object.fromEntries(new FormData(form));await api("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"saveFinance",...values})});feedback.textContent="Modèle privé enregistré."}catch(err){feedback.textContent=err.message}finally{button.disabled=false}});
+ }catch(e){if(request===financeRequest&&target.innerHTML.includes("Chargement du dossier privé"))target.innerHTML='<p class="warning-note">'+esc(e.message)+'</p>'}
+}
+
 async function init(){
  $("site-header").innerHTML='<div class="sitebar">DOMAINE DES VILLAS DU LAC · ESPACE ADMINISTRATION</div><header class="header"><div class="wrap header-inner"><a class="logo" href="/index.html"><img src="/assets/domaine-logo.webp" alt="Logo"><div class="brand">DOMAINE DES VILLAS DU LAC<span>GESTION DES TERRAINS</span></div></a><a href="/index.html" class="btn btn-outline btn-sm">Retour au site ↗</a></div></header>';
  $("site-footer").innerHTML='<footer class="footer"><div class="wrap"><p class="tiny">Administration privée. Ne jamais publier de documents d’offres, dossiers fiscaux ou données foncières personnelles dans le dépôt public.</p></div></footer>';
