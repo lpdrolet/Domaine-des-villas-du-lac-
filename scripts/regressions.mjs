@@ -57,3 +57,15 @@ test('quote page preserves static form and navigation',async()=>{
  assert.match(element('site-header').innerHTML,/soumissions\.html/);
  assert.equal(element('main').innerHTML,'');
 });
+
+test('homepage offers distinct buyer and contractor journeys and an aerial-view link',async()=>{
+ const {element}=await site('home');
+ const h=element('main').innerHTML;
+ assert.match(h,/La nature comme adresse/);
+ assert.match(h,/href="\/soumissions\.html"/);
+ assert.match(h,/href="\/terrains\.html"/);
+ assert.match(h,/google\.com\/maps\/@/);
+ assert.match(h,/plan cadastral indicatif/i);
+ assert.match(h,/id="map-main"/);
+ assert.match(h,/id="hero-map"/);
+});
