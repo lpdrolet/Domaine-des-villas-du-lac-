@@ -1,6 +1,7 @@
 import { getStore } from "@netlify/blobs";
 import { randomUUID } from "node:crypto";
 const json=(obj,status=200)=>Response.json(obj,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+const marketableIds=new Set(["1800347","1800388","1800389","1800390","1800394","1800395"]);
 export default async function handler(req){
  if(req.method!=="POST")return json({error:"Method Not Allowed"},405);
  const origin=req.headers.get("origin");
@@ -13,7 +14,8 @@ export default async function handler(req){
  const email=String(body.email||"").trim().slice(0,200);
  const message=String(body.message||"").trim().slice(0,1500);
  const phone=String(body.phone||"").trim().slice(0,35);
- const lot=String(body.lot||"").trim().slice(0,8);
+ const lot=String(body.lot||"").trim().replace(/\s/g,"");
+ if(lot&&!marketableIds.has(lot))return json({error:"Pas à vendre pour l’instant"},409);
  const kind=String(body.kind||"autre").trim().slice(0,40);
  if(name.length<2||!/^.+@.+\..+$/.test(email)||message.length<10)return json({error:"Champs invalides"},400);
  const subject=body.subject==="visite"?"Demande de visite":body.subject==="financement"?"Dossier financement":"";

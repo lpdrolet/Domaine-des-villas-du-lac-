@@ -3,11 +3,11 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 const read=p=>fs.readFileSync(p,'utf8');
-async function site(page, overrides={}, search='') {
+async function site(page, overrides={}, search='', lotId='1800388') {
  const elements=new Map();let ready;
  const element=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',disabled:false,value:'',classList:{toggle(){},add(){},contains(){return false}},setAttribute(){},addEventListener(type,fn){this[type]=fn},appendChild(){}});return elements.get(id)};
  const data={window:{}};vm.runInNewContext(read('assets/data.js'),data);
- const context={window:{DOMAIN_DATA:data.window.DOMAIN_DATA},document:{body:{dataset:{page,lot:page==='lot'?'1800388':undefined},appendChild(){},classList:{add(){},contains(){},toggle(){}}},getElementById:element,createElement:()=>element('created'),addEventListener(type,fn){ready=fn}},location:{search},localStorage:{getItem(){return null}},URLSearchParams,Intl,console:{warn(){},error(){}},setTimeout(){},FormData:class {constructor(){return new Map([['name','Test User'],['email','test@example.com'],['message','A valid request']])}},fetch:async url=>url.includes('lots-geo')?{ok:true,json:async()=>({features:[]})}:url.includes('public-content')?{ok:true,json:async()=>({lots:overrides})}:{ok:true}};
+ const context={window:{DOMAIN_DATA:data.window.DOMAIN_DATA},document:{body:{dataset:{page,lot:page==='lot'?lotId:undefined},appendChild(){},classList:{add(){},contains(){},toggle(){}}},getElementById:element,createElement:()=>element('created'),addEventListener(type,fn){ready=fn}},location:{search},localStorage:{getItem(){return null}},URLSearchParams,Intl,console:{warn(){},error(){}},setTimeout(){},FormData:class {constructor(){return new Map([['name','Test User'],['email','test@example.com'],['message','A valid request']])}},fetch:async url=>url.includes('lots-geo')?{ok:true,json:async()=>({features:[]})}:url.includes('public-content')?{ok:true,json:async()=>({lots:overrides})}:{ok:true}};
  vm.runInNewContext(read('assets/estate.js'),context);await ready();return {elements,element};
 }
 test('successful contact submission remains successful after the event dispatch ends',async()=>{
@@ -123,3 +123,5 @@ test('all 16 parcels have measured indicative envelopes and environmental caveat
 test('pricing grid matches the approved lake-view classification and excludes 348 from public asking prices',async()=>{
  const data={window:{}};vm.runInNewContext(read('assets/data.js'),data);const lots=data.window.DOMAIN_DATA.lots;const premium=lots.filter(l=>l.saleRate===4.75).map(l=>l.id);assert.deepEqual(Array.from(premium),["1800347","1800348","1800385","1800387","1800388","1800389"]);assert.equal(lots.filter(l=>l.saleRate===4.65).length,10);const gross=lots.filter(l=>l.id!=="1800348").reduce((sum,l)=>sum+Math.round(Math.round(l.area/0.3048**2*100)/100*l.saleRate*100),0);assert.equal(gross,321857936);const {element}=await site('lot');assert.match(element('main').innerHTML,/4,75/);assert.match(element('main').innerHTML,/178[\s\u00a0\u202f]134/);
 });
+
+ test('non-acquired parcels remain informational even with an old available listing',async()=>{const data={window:{}};vm.runInNewContext(read('assets/data.js'),data);assert.equal(data.window.DOMAIN_DATA.lots.filter(l=>l.commercializationAllowed).length,6);for(const id of ["1800385","1800387","1800391","1800392","1800393","1800411","1800412","1800413","1800414","1800348"]){const {element}=await site('lot',{[id]:{status:'Disponible',price:222222,priceOverrideCurrent:true}},'',id);const html=element('main').innerHTML;assert.match(html,/pas à vendre/i);assert.doesNotMatch(html,/Demander une visite|Ajouter aux favoris|mort-price|222.222/);}const {element}=await site('contact',{},'?lot=1800385&objet=visite');assert.doesNotMatch(element('main').innerHTML,/lead-form/);});
