@@ -24,8 +24,8 @@ const centerFor = feature=>{
  return [pts.reduce((s,v)=>s+v[1],0)/pts.length,pts.reduce((s,v)=>s+v[0],0)/pts.length];
 };
 function shell(){
- const nav=[["/index.html","Accueil","home"],["/index.html#le-domaine","Le domaine","domain"],["/terrains.html","Les terrains","collection"],["/index.html#style-de-vie","Le style de vie","lifestyle"],["/client.html","Espace client","client"]];
- $("site-header").innerHTML = '<a class="skip" href="#main">Passer au contenu</a><div class="sitebar">DOMAINE DES VILLAS DU LAC <b>·</b> DEAUVILLE, SHERBROOKE</div><header class="header"><div class="wrap header-inner"><a href="/index.html" class="logo"><img src="/assets/domaine-logo.webp" alt="Domaine des villas du lac"><div class="brand">DOMAINE DES VILLAS DU LAC<span>NATURE · LAC · PROXIMITÉ</span></div></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button><nav class="navlinks" id="navigation" aria-label="Navigation principale">'+nav.map(([url,text,key])=>'<a href="'+url+'" '+(PAGE===key?'aria-current="page"':'')+'>'+text+'</a>').join("")+'<a href="/contact.html?objet=visite" class="nav-invite">Demander une visite →</a></nav></div></header>';
+ const nav=[["/","Accueil","home"],["/#le-domaine","Le domaine","domain"],["/terrains.html","Les terrains","collection"],["/#style-de-vie","Le style de vie","lifestyle"],["/client.html","Espace client","client"]];
+ $("site-header").innerHTML = '<a class="skip" href="#main">Passer au contenu</a><div class="sitebar">DOMAINE DES VILLAS DU LAC <b>·</b> DEAUVILLE, SHERBROOKE</div><header class="header"><div class="wrap header-inner"><a href="/" class="logo"><img src="/assets/domaine-logo.webp" alt="Domaine des villas du lac"><div class="brand">DOMAINE DES VILLAS DU LAC<span>NATURE · LAC · PROXIMITÉ</span></div></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navigation">☰ Menu</button><nav class="navlinks" id="navigation" aria-label="Navigation principale">'+nav.map(([url,text,key])=>'<a href="'+url+'" '+(PAGE===key?'aria-current="page"':'')+'>'+text+'</a>').join("")+'<a href="/contact.html?objet=visite" class="nav-invite">Demander une visite →</a></nav></div></header>';
  $("site-footer").innerHTML = '<footer class="footer"><div class="wrap"><div class="footer-grid"><div><strong>Domaine des villas du lac</strong><p>Un projet résidentiel à Deauville, Sherbrooke, entre nature, lac et ville.</p><p class="tiny">Ni acte de bornage ni garantie de constructibilité. Les ventes projetées dépendent des titres, accès, permis et autorisations.</p></div><div><strong>Explorer</strong><a href="/terrains.html">Tous les terrains</a><a href="/carte.html">Carte cadastrale</a><a href="/projet.html">Information sur le développement</a><a href="/voirie.html">Voirie — dossier technique</a><a href="/soumissions.html">Espace entrepreneurs · Soumissions</a></div><div><strong>Contact & accès</strong><a href="/contact.html">Demander une présentation</a><a href="/client.html">Espace client</a><a href="/admin.html">Espace administrateur</a><a href="https://www.registrefoncier.gouv.qc.ca/" target="_blank" rel="noopener">Registre foncier officiel ↗</a><p class="tiny">© 2026 Société des Villas — surfaces SIG indicatives</p></div></div><div class="footer-bottom">Aucune garantie de prix, de droit d’accès, de permis ou de capacité de construire. Toutes les surfaces proviennent de données cartographiques publiques et sont à vérifier par des professionnels.</div></div></footer>';
  $("menu-toggle")?.addEventListener("click",e=>{const nav=$("navigation");const v=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(v));});
  const themeButton=document.createElement("button");themeButton.id="theme-toggle";themeButton.className="theme-toggle";themeButton.type="button";themeButton.textContent="◐";themeButton.setAttribute("aria-label","Basculer le mode clair ou sombre");document.body.appendChild(themeButton);
@@ -33,7 +33,7 @@ function shell(){
  themeButton.onclick=()=>{document.body.classList.toggle("night");try{localStorage.setItem("domaine.theme",document.body.classList.contains("night")?"dark":"light")}catch(e){}};
 }
 const btn=(t,h,cl="btn-primary")=>'<a class="btn '+cl+'" href="'+h+'">'+t+' <span class="arrow">↗</span></a>';
-const headline=(eyebrow,title,lead)=>'<section class="headline"><div class="wrap"><div class="breadcrumbs"><a href="/index.html">Accueil</a> / '+esc(titles[PAGE]||"Terrains")+'</div><span class="eyebrow">'+eyebrow+'</span><h1>'+title+'</h1><p>'+lead+'</p></div></section>';
+const headline=(eyebrow,title,lead)=>'<section class="headline"><div class="wrap"><div class="breadcrumbs"><a href="/">Accueil</a> / '+esc(titles[PAGE]||"Terrains")+'</div><span class="eyebrow">'+eyebrow+'</span><h1>'+title+'</h1><p>'+lead+'</p></div></section>';
 const badge=x=>'<span class="pill '+(x==="Réservé"||x==="Vendu"?"pill-amber":"")+'">'+esc(x)+'</span>';
 function aerialLink(l){const f=geomByLot.get(l.label);if(!f)return "https://www.google.com/maps/@45.326728,-72.053526,17z/data=!3m1!1e3";const c=centerFor(f);return "https://www.google.com/maps/@"+c[0].toFixed(6)+","+c[1].toFixed(6)+",19z/data=!3m1!1e3";}
 function lotPlan(l){return '<img class="parcel-plan" src="/assets/lot-views/'+esc(l.id)+'.svg" alt="Contour cadastral indicatif du lot '+esc(l.label)+'" width="720" height="440" loading="lazy">';}
@@ -52,13 +52,13 @@ function renderHome(){
  +'<section class="dream-section dream-map-section" id="le-domaine"><div class="wrap dream-split dream-map-grid"><div><span class="dream-kicker dark-kicker">UN EMPLACEMENT À DÉCOUVRIR</span><h2>Entre ville, forêt<br>et lac Magog.</h2><p>Explorez le véritable périmètre cadastral du domaine dans le secteur de la rue des Villas, à Deauville.</p><div class="button-bar">'+btn("Carte des terrains","/carte.html","btn-primary")+'<a href="'+satellite+'" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Vue satellite ↗</a></div><p class="tiny">Plan cadastral indicatif. Aucun accès privé au lac ni vue sur l’eau n’est garanti.</p></div><div class="dream-map-card"><div class="dream-map-label">LE DOMAINE · CARTE INTERACTIVE</div><div id="map-main" role="region" aria-label="Carte interactive des parcelles"></div><div class="dream-map-caption">Limites cadastrales indicatives · Fond OpenStreetMap</div></div></div></section>'
  +'<section class="dream-section"><div class="wrap"><span class="dream-kicker dark-kicker">LES TERRAINS</span><div class="dream-heading"><h2>Votre maison commence ici.</h2><p>Découvrez les parcelles à l’étude, comparez les superficies et conservez vos favoris.</p></div><div class="lot-grid">'+D.lots.filter(visible).slice(0,3).map(lotCard).join("")+'</div><div class="marketing-center">'+btn("Découvrir tous les terrains","/client.html","btn-primary")+'</div></div></section>'
  +'<section class="dream-final"><div class="wrap"><span class="dream-kicker">NATURE · LAC · PROXIMITÉ</span><h2>Imaginez votre quotidien ici.</h2><p>Parlons de votre future maison et de vos besoins. Manifestez votre intérêt dès maintenant, sans engagement.</p><div class="button-bar">'+btn("Demander une visite","/contact.html?objet=visite","btn-gold")+btn("Nous joindre","/contact.html","btn-glass")+'</div><small>Les demandes de visite sont soumises à confirmation. Disponibilité, accès, travaux et constructibilité à valider.</small></div></section>';
- mountMap("map-main",null,false);
+ scheduleHomeMap();
 }
 function renderCollection(){
  $("main").innerHTML=headline("LA COLLECTION · DEAUVILLE","Trouvez votre futur chez-vous.","Explorez les terrains du domaine, leurs superficies et leurs contours cadastraux. Chaque fiche propose un accès à sa vue satellite.")
  +'<section class="section"><div class="wrap"><div class="filterbar"><div class="field"><label for="lot-search">Numéro de lot</label><input id="lot-search" placeholder="Ex. 1 800 388"></div><div class="field"><label for="lot-surface">Superficie</label><select id="lot-surface"><option value="all">Toutes les superficies</option><option value="small">Moins de 35 000 pi²</option><option value="medium">35 000 à 50 000 pi²</option><option value="large">Plus de 50 000 pi²</option></select></div><div class="field"><label for="lot-price">Prix publié</label><select id="lot-price"><option value="all">Tous les prix</option><option value="none">Sur demande</option><option value="under200">Moins de 200 000 $</option><option value="over200">200 000 $ et plus</option></select></div><div class="field"><label for="lot-status">Commercialisation</label><select id="lot-status"><option value="all">Tous les statuts</option><option value="Information sur demande">Information sur demande</option><option value="Disponible">Disponible</option><option value="Réservé">Réservé</option><option value="Vendu">Vendu</option></select></div><button id="reset-filter" class="btn btn-outline">Réinitialiser</button></div><p class="muted" id="result-count"></p><div id="lot-results" class="lot-grid"></div><div style="margin-top:32px">'+disclaimer+'</div></div></section>';
  const refresh=()=>{
- const search=$("lot-search").value.replace(/\s/g,""),sf=$("lot-surface").value,st=$("lot-status").value,pf=$("lot-price").value;
+ const search=$("lot-search").value.replace(/[^\d]/g,""),sf=$("lot-surface").value,st=$("lot-status").value,pf=$("lot-price").value;
  const arr=D.lots.filter(l=>{const ft=sqft(l.area),price=editorial(l).price;return visible(l)&&(!search||l.id.includes(search)) && (sf==="all" || sf==="small"&&ft<35000 || sf==="medium"&&ft>=35000&&ft<=50000 || sf==="large"&&ft>50000) && (st==="all" || cleanStatus(editorial(l).status)===st) && (pf==="all" || pf==="none"&&!price || pf==="under200"&&price>0&&price<200000 || pf==="over200"&&price>=200000);});
  $("result-count").textContent=arr.length+" terrain(s) sur 16"; $("lot-results").innerHTML=arr.length?arr.map(lotCard).join(""):'<div class="empty">Aucun terrain ne correspond aux critères.</div>';
  };
@@ -67,7 +67,7 @@ function renderCollection(){
 }
 function renderMap(){
  $("main").innerHTML=headline("CARTOGRAPHIE INTERACTIVE","Explorez le plan du domaine","Sélectionnez une parcelle sur la carte. Les numéros et surfaces cadastrales sont des références graphiques à faire confirmer.")
- +'<section class="section"><div class="wrap"><div class="cols-2" style="grid-template-columns:2fr 1fr"><div><div class="map-shell map-tall"><div id="map-full" class="map-el" role="region" aria-label="Carte des terrains et rues"></div></div><p class="map-caption">Fond OpenStreetMap et polygones gouvernementaux simplifiés. Droits d’accès et dimensions non certifiés.</p></div><div class="panel"><span class="eyebrow">LÉGENDE</span><h3>Les parcelles du projet</h3><p class="desc">Sélectionnez une parcelle pour ouvrir sa fiche.</p><div class="feature"><span>Terrains résidentiels</span><strong>16</strong></div><div class="feature"><span>Emprises de rue</span><strong>2</strong></div><div class="feature"><span>Superficie résidentielle SIG</span><strong>'+nf.format(sqft(D.lots.reduce((a,v)=>a+v.area,0)))+' pi²</strong></div><div class="feature"><span>Superficie emprises SIG</span><strong>'+nf1.format(D.roads.reduce((a,v)=>a+v.area,0))+' m²</strong></div><div class="field" style="margin-top:18px"><label for="map-size">Superficie</label><select id="map-size"><option value="all">Toutes</option><option value="small">Moins de 35 000 pi²</option><option value="medium">35 000–50 000 pi²</option><option value="large">Plus de 50 000 pi²</option></select></div><div class="field" style="margin-top:10px"><label for="map-status">Statut</label><select id="map-status"><option value="all">Tous les statuts</option><option value="Information sur demande">Information sur demande</option><option value="Disponible">Disponible</option><option value="Réservé">Réservé</option><option value="Vendu">Vendu</option></select></div><div class="field" style="margin-top:10px"><label for="map-price">Prix</label><select id="map-price"><option value="all">Tous les prix</option><option value="none">Sur demande</option><option value="under">Moins de 200 000 $</option><option value="over">200 000 $ et plus</option></select></div><p id="map-count" class="tiny" style="margin-top:12px">16 terrains référencés</p><div style="margin-top:22px">'+btn("Liste des terrains","/terrains.html","btn-outline")+'</div><div style="margin-top:21px">'+disclaimer+'</div></div></div></div></section>';
+ +'<section class="section"><div class="wrap"><div class="cols-2 cadastral-layout"><div><div class="map-shell map-tall"><div id="map-full" class="map-el" role="region" aria-label="Carte des terrains et rues"></div></div><p class="map-caption">Fond OpenStreetMap et polygones gouvernementaux simplifiés. Droits d’accès et dimensions non certifiés.</p></div><div class="panel"><span class="eyebrow">LÉGENDE</span><h3>Les parcelles du projet</h3><p class="desc">Sélectionnez une parcelle pour ouvrir sa fiche.</p><div class="feature"><span>Terrains résidentiels</span><strong>16</strong></div><div class="feature"><span>Emprises de rue</span><strong>2</strong></div><div class="feature"><span>Superficie résidentielle SIG</span><strong>'+nf.format(sqft(D.lots.reduce((a,v)=>a+v.area,0)))+' pi²</strong></div><div class="feature"><span>Superficie emprises SIG</span><strong>'+nf1.format(D.roads.reduce((a,v)=>a+v.area,0))+' m²</strong></div><div class="field" style="margin-top:18px"><label for="map-size">Superficie</label><select id="map-size"><option value="all">Toutes</option><option value="small">Moins de 35 000 pi²</option><option value="medium">35 000–50 000 pi²</option><option value="large">Plus de 50 000 pi²</option></select></div><div class="field" style="margin-top:10px"><label for="map-status">Statut</label><select id="map-status"><option value="all">Tous les statuts</option><option value="Information sur demande">Information sur demande</option><option value="Disponible">Disponible</option><option value="Réservé">Réservé</option><option value="Vendu">Vendu</option></select></div><div class="field" style="margin-top:10px"><label for="map-price">Prix</label><select id="map-price"><option value="all">Tous les prix</option><option value="none">Sur demande</option><option value="under">Moins de 200 000 $</option><option value="over">200 000 $ et plus</option></select></div><p id="map-count" class="tiny" style="margin-top:12px">16 terrains référencés</p><div style="margin-top:22px">'+btn("Liste des terrains","/terrains.html","btn-outline")+'</div><div style="margin-top:21px">'+disclaimer+'</div></div></div></div></section>';
  let current=mountMap("map-full",null,false);
  const refresh=()=>{const size=$("map-size").value,status=$("map-status").value,price=$("map-price").value;
  const match=l=>{const area=sqft(l.area),p=editorial(l).price;return (size==="all"||size==="small"&&area<35000||size==="medium"&&area>=35000&&area<=50000||size==="large"&&area>50000) && (status==="all"||cleanStatus(editorial(l).status)===status) && (price==="all"||price==="none"&&!p||price==="under"&&p>0&&p<200000||price==="over"&&p>=200000)};
@@ -160,25 +160,96 @@ function renderProject(){
  mountMap("project-map",null,false);
 }
 function renderContact(){
- const p=new URLSearchParams(location.search),lot=getLot(p.get("lot")),detail=lot?"Terrain "+lot.label:(p.get("objet")==="visite"?"Demande de visite":p.get("objet")==="financement"?"Dossier financement":"Information générale");
+ const p=new URLSearchParams(location.search),lot=getLot(p.get("lot")),subject=p.get("objet");
+ const detail=subject==="visite"?"Demande de visite":subject==="financement"?"Dossier financement":lot?"Terrain "+lot.label:"Information générale";
  $("main").innerHTML=headline("PARLONS DE VOTRE PROJET","Demander une présentation","Acheteur, courtier ou partenaire financier : transmettez votre demande à l’équipe du projet.")
  +'<section class="section"><div class="wrap"><div class="panel form-panel"><form id="lead-form" autocomplete="on"><input type="hidden" name="lot" value="'+esc(lot?.id||"")+'"><div class="form-grid"><div class="field"><label for="lead-name">Nom complet *</label><input required maxlength="100" id="lead-name" name="name" autocomplete="name"></div><div class="field"><label for="lead-email">Courriel *</label><input required type="email" maxlength="200" id="lead-email" name="email" autocomplete="email"></div><div class="field"><label for="lead-phone">Téléphone</label><input id="lead-phone" name="phone" maxlength="35" autocomplete="tel"></div><div class="field"><label for="lead-kind">Je suis *</label><select id="lead-kind" name="kind" required><option value="acheteur">Acheteur</option><option value="investisseur">Investisseur / institution financière</option><option value="courtier">Courtier / professionnel</option><option value="autre">Autre</option></select></div></div><div class="field" style="margin-top:15px"><label for="lead-message">Message *</label><textarea required minlength="10" maxlength="1500" name="message" id="lead-message" placeholder="Votre intérêt : '+esc(detail)+'"></textarea></div><div class="visible-none" aria-hidden="true"><label>Ne pas remplir <input name="website" autocomplete="off" tabindex="-1"></label></div><label class="checkboxline" style="margin-top:14px"><input type="checkbox" id="lead-consent" required><span>Je consens à transmettre mes coordonnées afin d’être recontacté au sujet du projet. Ces renseignements servent uniquement au suivi de ma demande.</span></label><div style="margin-top:23px"><button class="btn btn-primary" id="lead-submit" type="submit">Envoyer ma demande →</button></div><p id="alert-region" aria-live="polite"></p></form><p class="tiny">Aucune promesse de vente ni confirmation de disponibilité ne résulte du dépôt du formulaire.</p></div></div></section>';
  $("lead-form").addEventListener("submit",async ev=>{
  ev.preventDefault();const form=ev.currentTarget;const button=$("lead-submit"),info=$("alert-region");button.disabled=true;info.textContent="Envoi en cours…";
- try{const body=Object.fromEntries(new FormData(form));const response=await fetch("/.netlify/functions/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!response.ok)throw Error("Demande non transmise ("+response.status+")");info.textContent="Votre demande a été reçue. Nous vous répondrons selon les disponibilités de l’équipe.";form.reset();}
+ try{const body=Object.fromEntries(new FormData(form));if(subject==="visite"||subject==="financement")body.subject=subject;const response=await fetch("/.netlify/functions/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!response.ok)throw Error("Demande non transmise ("+response.status+")");info.textContent="Votre demande a été reçue. Nous vous répondrons selon les disponibilités de l’équipe.";form.reset();}
  catch(err){info.textContent="L’envoi n’a pas abouti. Veuillez réessayer ou contacter le gestionnaire du projet.";console.error(err)}
  finally{button.disabled=false;}
  });
 }
-async function init(){
- if(PAGE==='home' && typeof location.hash==='string' && /(?:^#|[&])(?:access_token|confirmation_token|invite_token|recovery_token|email_change_token)=/.test(location.hash)){location.replace('/client.html'+location.hash);return;}
- shell();try{
-  const [geoR,pubR]=await Promise.all([fetch("/assets/lots-geo.json"),fetch("/.netlify/functions/public-content").catch(()=>null)]);
-  if(geoR.ok){const geo=await geoR.json();for(const f of geo.features||[])geomByLot.set(f.properties.lot,f)}
-  if(pubR?.ok){const json=await pubR.json();if(json&&typeof json.lots==="object"&&!Array.isArray(json.lots))overlays=json.lots;}
- }catch(err){console.warn("La géométrie ou le contenu distant est momentanément indisponible.",err)}
- const render={home:renderHome,collection:renderCollection,map:renderMap,lot:renderLot,project:renderProject,road:renderRoad,contact:renderContact,recap:renderRecap,quotes:()=>{}};
- (render[PAGE]||renderHome)();
+function scheduleHomeMap() {
+ const target = $("map-main");
+ if (!target) return;
+ fallbackSVG(target, null);
+ if (!geomByLot.size) return;
+
+ async function loadMap() {
+  if (!window.L) {
+   const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet";
+   const css = document.createElement("link");
+   css.rel = "stylesheet";
+   css.href = base + ".css";
+   css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+   css.crossOrigin = "anonymous";
+
+   const script = document.createElement("script");
+   script.src = base + ".js";
+   script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+   script.crossOrigin = "anonymous";
+
+   try {
+    await Promise.all([css, script].map(resource => new Promise((resolve, reject) => {
+     resource.addEventListener("load", resolve, {once: true});
+     resource.addEventListener("error", reject, {once: true});
+     document.head.appendChild(resource);
+    })));
+   } catch {
+    return; // The local cadastral plan remains usable when Leaflet is unavailable.
+   }
+  }
+  target.replaceChildren();
+  mountMap("map-main", null, false);
+ }
+
+ if (!("IntersectionObserver" in window)) {
+  void loadMap();
+  return;
+ }
+ const observer = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  observer.disconnect();
+  void loadMap();
+ }, {rootMargin: "200px"});
+ observer.observe(target);
 }
+
+async function loadGeometry() {
+ const response = await fetch("/assets/lots-geo.json");
+ if (!response.ok) return;
+ const geometry = await response.json();
+ for (const feature of geometry.features || []) geomByLot.set(feature.properties.lot, feature);
+}
+
+async function loadPublicContent() {
+ const response = await fetch("/.netlify/functions/public-content");
+ if (!response.ok) return;
+ const content = await response.json();
+ if (content?.lots && typeof content.lots === "object" && !Array.isArray(content.lots)) overlays = content.lots;
+}
+
+async function init() {
+ if (PAGE === "home" && typeof location.hash === "string" && /(?:^#|[&])(?:access_token|confirmation_token|invite_token|recovery_token|email_change_token)=/.test(location.hash)) {
+  location.replace("/client.html" + location.hash);
+  return;
+ }
+ shell();
+ const renderers = {home:renderHome, collection:renderCollection, map:renderMap, lot:renderLot,
+  project:renderProject, road:renderRoad, contact:renderContact, recap:renderRecap, quotes:()=>{}};
+ const page = Object.hasOwn(renderers, PAGE) ? PAGE : "home";
+ const requests = [];
+ if (["home", "map", "lot", "project"].includes(page)) requests.push(loadGeometry());
+ if (["home", "collection", "map", "lot", "project", "recap"].includes(page)) requests.push(loadPublicContent());
+ if (requests.length) {
+  for (const result of await Promise.allSettled(requests)) {
+   if (result.status === "rejected") console.warn("Une ressource du domaine est momentanément indisponible.", result.reason);
+  }
+ }
+ renderers[page]();
+}
+
 document.addEventListener("DOMContentLoaded",init);
 })();

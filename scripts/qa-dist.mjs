@@ -1,3 +1,4 @@
+import {publicRoutes} from './public-html.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -15,3 +16,18 @@ function visit(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true}))
 }}
 visit(root);
 assert.ok(pages>=26);console.log(`OK: ${pages} generated HTML pages and all local asset/link targets.`);
+
+const canonicalOrigin = 'https://domaine-des-villas-du-lac.netlify.app';
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const file of ['index.html', 'terrains.html', 'carte.html', 'voirie.html', 'projet.html', 'contact.html', 'recapitulatif.html']) {
+ const html = fs.readFileSync(path.join(root, file), 'utf8');
+ const url = canonicalOrigin + (file === 'index.html' ? '/' : '/' + file);
+ assert.match(html, /<main id="main">[\s\S]*?<h1>[\s\S]+?<\/h1>[\s\S]*?<\/main>/, file);
+ assert.ok(html.includes('<link rel="canonical" href="' + url + '">'), file);
+ assert.equal(sitemap.includes('<loc>' + url + '</loc>'), publicRoutes.includes(new URL(url).pathname), file);
+ if (file !== 'carte.html' && file !== 'projet.html') assert.doesNotMatch(html, /unpkg\.com\/leaflet/, file);
+}
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const data = home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/);
+assert.ok(data, 'Données structurées absentes de l’accueil');
+assert.ok(JSON.parse(data[1])['@graph'].some(item => item['@type'] === 'WebSite' && item.url === canonicalOrigin + '/'));
