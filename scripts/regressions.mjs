@@ -60,7 +60,7 @@ test('quote page preserves static form and navigation',async()=>{
 test('homepage prioritizes buyer lifestyle and keeps contractor and admin access in the footer',async()=>{
  const {element}=await site('home');const h=element('main').innerHTML;
  assert.match(h,/Vivre la nature/);assert.match(h,/lac Magog/);
- assert.match(h,/href="\/client\.html"/);assert.match(h,/objet=visite/);
+ assert.match(h,/href="\/terrains\.html"/);assert.match(h,/objet=visite/);
  assert.match(h,/google\.com\/maps\/@/);assert.match(h,/id="map-main"/);
  assert.match(h,/Illustration d’inspiration générée par IA/);
  assert.doesNotMatch(h,/Maîtrise foncière|Déposer une soumission/);
