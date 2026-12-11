@@ -94,3 +94,5 @@ test('business plan is private and requires owner role for read and write',async
  assert.match(read('client/admin-entry.js'),/data-admin-section="plan"/);
  assert.doesNotMatch(read('assets/data.js'),/saveBusinessPlan|domaine-business-plan-prive/);
 });
+
+test('project page reflects archive receipt and admin project is distinct from business plan',()=>{const publicCode=read('assets/estate.js'),data=read('assets/data.js'),admin=read('client/admin-entry.js');assert.match(publicCode,/Documents municipaux reçus le 7 décembre 2026/);assert.doesNotMatch(data,/archives historiques en attente/);assert.match(admin,/data-admin-section="project"/);assert.match(admin,/data-admin-section="plan"/);assert.match(admin,/function drawProject\(/);});
