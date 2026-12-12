@@ -49,6 +49,7 @@ window.DOMAIN_DATA = {
   "lots": [
     {
       "id": "1800347",
+      "name": "Le Panorama",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
@@ -65,6 +66,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800348",
+      "name": "L’Aurore",
       "commercializationAllowed": false,
       "commercializationStatus": "À l’étude – pas à vendre",
       "saleRate": 4.75,
@@ -81,6 +83,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800385",
+      "name": "Le Belvédère",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.75,
@@ -97,6 +100,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800387",
+      "name": "L’Horizon",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.75,
@@ -113,6 +117,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800388",
+      "name": "Le Levant",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
@@ -129,6 +134,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800389",
+      "name": "L’Azur",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.75,
@@ -145,6 +151,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800390",
+      "name": "La Clairière",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
@@ -161,6 +168,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800391",
+      "name": "Le Merisier",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -177,6 +185,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800392",
+      "name": "Le Bouleau",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -193,6 +202,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800393",
+      "name": "L’Érable",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -209,6 +219,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800394",
+      "name": "Le Cèdre",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
@@ -225,6 +236,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800395",
+      "name": "Le Pin",
       "commercializationAllowed": true,
       "commercializationStatus": "Information sur demande",
       "saleRate": 4.65,
@@ -241,6 +253,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800411",
+      "name": "Le Tremble",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -257,6 +270,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800412",
+      "name": "L’Épinette",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -273,6 +287,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800413",
+      "name": "La Canopée",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,
@@ -289,6 +304,7 @@ window.DOMAIN_DATA = {
     },
     {
       "id": "1800414",
+      "name": "Le Boisé",
       "commercializationAllowed": false,
       "commercializationStatus": "Pas à vendre pour l’instant",
       "saleRate": 4.65,

@@ -37,7 +37,8 @@ if(lots.length!==16)throw Error("16 terrains attendus");
 for(const lot of lots){
  const source=root+"/terrains/"+lot.id+".html";
  if(!fs.existsSync(source))throw Error("Fiche manquante : "+lot.id);
- fs.writeFileSync(dist+"/terrains/"+lot.id+".html", versionAssets(fs.readFileSync(source, "utf8")));
+ const html=fs.readFileSync(source,"utf8").replaceAll("Terrain "+lot.label+" —",lot.name+" — Lot "+lot.label+" —").replaceAll("du terrain "+lot.label,"du terrain "+lot.name+" (lot "+lot.label+")");
+ fs.writeFileSync(dist+"/terrains/"+lot.id+".html", versionAssets(html));
 }
 await build({entryPoints:{"admin":root+"/client/admin-entry.js","client":root+"/client/client-entry.js"},outdir:dist+"/assets",outExtension:{".js":".bundle.js"},bundle:true,minify:true,platform:"browser",format:"esm",target:"es2022",logLevel:"info"});
 const domain="https://domaine-des-villas-du-lac.netlify.app";
