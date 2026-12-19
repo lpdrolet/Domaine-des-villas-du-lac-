@@ -1,7 +1,7 @@
 /* Données publiques de pilotage. Titres, noms des propriétaires, offres et fiscalité privés exclus du site public. Les surfaces SIG ne sont pas certifiées. */
 window.DOMAIN_DATA = {
-  "updated": "18 octobre 2026 — voirie chiffrée dans le dossier confidentiel",
-  "version": "Revue documentaire et SIG du 17 octobre 2026",
+  "updated": "18 décembre 2026 — milieux naturels révisés",
+  "version": "Superposition du 17 décembre 2026 · surfaces commerciales du 17 octobre 2026",
   "sourceDate": "17 octobre 2026 (calcul sur polygones SIG)",
   "project": {
     "title": "Société des Villas",
@@ -14,11 +14,11 @@ window.DOMAIN_DATA = {
     "historicGISRemainM": 454.295,
     "historicSegmentsM": 452,
     "historicBudgetM": 478,
-    "wetlandsPotentialM2": 8011.9,
+    "wetlandsPotentialM2": 7945.53,
     "wetlandsPotentialLots": 9,
     "zoningCentroid": "PRA1589",
     "approval": "Archives historiques reçues le 7 décembre 2026 : approbation historique documentée; portée actuelle à confirmer",
-    "updated": "2026-10-17",
+    "updated": "2026-12-18",
     "currentHoldingLots": 7,
     "otherGroupLots": 9,
     "residentialLots": 16,
@@ -62,7 +62,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 107.5,
       "envelopeLengthM": 153.4,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Milieu humide classé : 11,29 %. Avec l’aire d’influence, le chevauchement atteint 38,84 %."
     },
     {
       "id": "1800348",
@@ -79,7 +79,7 @@ window.DOMAIN_DATA = {
       "note": "Lot de faible superficie; fusion, échange ou cession à étudier.",
       "envelopeWidthM": 42.7,
       "envelopeLengthM": 59.6,
-      "environmentCheck": "Vérification ciblée d’un milieu humide potentiel et de la faisabilité d’implantation."
+      "environmentCheck": "Milieu humide classé : 39,02 %. Avec l’aire d’influence, le chevauchement atteint 84,27 %."
     },
     {
       "id": "1800385",
@@ -96,7 +96,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 67.7,
       "envelopeLengthM": 76.1,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Milieu humide classé : 4,74 %. Avec l’aire d’influence, le chevauchement atteint 27,60 %."
     },
     {
       "id": "1800387",
@@ -113,7 +113,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.8,
       "envelopeLengthM": 76.1,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Milieu humide classé : 19,51 %. Avec l’aire d’influence, le chevauchement atteint 70,12 %."
     },
     {
       "id": "1800388",
@@ -130,7 +130,7 @@ window.DOMAIN_DATA = {
       "note": "Détention personnelle déclarée par le porteur; aucune acquisition nouvelle réalisée. Titulaire inscrit et acte à vérifier.",
       "envelopeWidthM": 45.8,
       "envelopeLengthM": 76.1,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Seule l’aire d’influence recoupe la parcelle (0,69 %)."
     },
     {
       "id": "1800389",
@@ -147,7 +147,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 52.5,
       "envelopeLengthM": 76.1,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Milieu humide classé : 16,91 %. Avec l’aire d’influence, le chevauchement atteint 46,48 %."
     },
     {
       "id": "1800390",
@@ -164,7 +164,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 65.8,
       "envelopeLengthM": 116,
-      "environmentCheck": "Vérification ciblée des milieux naturels et du drainage."
+      "environmentCheck": "Milieu humide classé : 43,93 %. Avec l’aire d’influence, le chevauchement atteint 67,76 %."
     },
     {
       "id": "1800391",
@@ -181,7 +181,7 @@ window.DOMAIN_DATA = {
       "note": "Bordure SIG composite sur deux emprises, non assimilable à une façade réglementaire.",
       "envelopeWidthM": 63.9,
       "envelopeLengthM": 76.2,
-      "environmentCheck": "Vérification ciblée des milieux naturels et du drainage."
+      "environmentCheck": "Milieu humide classé : 14,27 %. Avec l’aire d’influence, le chevauchement atteint 54,19 %."
     },
     {
       "id": "1800392",
@@ -198,7 +198,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.7,
       "envelopeLengthM": 76.2,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Aucun chevauchement cartographié avec un milieu humide classé ou son aire d’influence. Une vérification sur le terrain reste nécessaire."
     },
     {
       "id": "1800393",
@@ -215,7 +215,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.6,
       "envelopeLengthM": 76.1,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Aucun chevauchement cartographié avec un milieu humide classé ou son aire d’influence. Une vérification sur le terrain reste nécessaire."
     },
     {
       "id": "1800394",
@@ -232,7 +232,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.7,
       "envelopeLengthM": 76.2,
-      "environmentCheck": "Vérification ciblée des milieux naturels et de leurs limites."
+      "environmentCheck": "Milieu humide classé : 6,42 %. Avec l’aire d’influence, le chevauchement atteint 30,88 %."
     },
     {
       "id": "1800395",
@@ -249,7 +249,7 @@ window.DOMAIN_DATA = {
       "note": "Titulaire du titre actuel à valider.",
       "envelopeWidthM": 45.7,
       "envelopeLengthM": 76.2,
-      "environmentCheck": "Vérification ciblée des milieux naturels et de leurs limites."
+      "environmentCheck": "Milieu humide classé : 42,65 %. Avec l’aire d’influence, le chevauchement atteint 65,83 %."
     },
     {
       "id": "1800411",
@@ -266,7 +266,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.7,
       "envelopeLengthM": 67,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Aucun chevauchement cartographié avec un milieu humide classé ou son aire d’influence. Une vérification sur le terrain reste nécessaire."
     },
     {
       "id": "1800412",
@@ -283,7 +283,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 45.7,
       "envelopeLengthM": 67,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Seule l’aire d’influence recoupe la parcelle (1,07 %)."
     },
     {
       "id": "1800413",
@@ -300,7 +300,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 53.8,
       "envelopeLengthM": 80.4,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Seule l’aire d’influence recoupe la parcelle (2,00 %)."
     },
     {
       "id": "1800414",
@@ -317,7 +317,7 @@ window.DOMAIN_DATA = {
       "note": "Vérifier l'enveloppe constructible, les droits d'accès et les servitudes.",
       "envelopeWidthM": 65,
       "envelopeLengthM": 121.2,
-      "environmentCheck": "Caractérisation des milieux naturels et vérification réglementaire à réaliser."
+      "environmentCheck": "Aucun chevauchement cartographié avec un milieu humide classé ou son aire d’influence. Une vérification sur le terrain reste nécessaire."
     }
   ],
   "roads": [
